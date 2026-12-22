@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nQ5+xNAMAxmoSEH/nDt65fxDszEOam8hCAwqh4J2+U0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<title>ΔBD FAMILY WEB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Backgrounds -->
+<canvas class="bg" id="homeWeb" aria-label="Family tree web"></canvas>
+
+<!-- Home screen -->
+<!-- Opening screen: spinning globe -->
+<section class="screen intro" id="introScreen" aria-label="Welcome">
+  <canvas id="globe" aria-hidden="true"></canvas>
+  <div class="intro-content" id="introContent">
+    <h1 class="intro-title">ΔBD <span class="web">FAMILY WEB</span></h1>
+    <p class="intro-sub">Connecting families, clans and friends</p>
+    <button class="white-clay" type="button" id="enterBtn">Enter</button>
+  </div>
+</section>
+
+<div class="screen hidden" id="authHost" aria-label="Sign in"></div>
+<template id="authTpl">
+
+
+<canvas id="web" aria-hidden="true"></canvas>
+
+<main>
+  <section class="card" id="card" aria-live="polite">
+    <p class="welcome">Welcome to</p>
+    <div class="brand">ΔBD <span class="g">FAMILY WEB</span></div>
+    <p class="tagline">Please enter your details to login.</p>
+
+    <!-- AUTH -->
+    <div id="auth" class="view active">
+
+      <form id="loginForm" novalidate>
+        <label for="lEmail">Email</label>
+        <input id="lEmail" type="email" autocomplete="email" placeholder="you@family.com">
+        <div class="err" data-for="lEmail"></div>
+        <label for="lPass">Password</label>
+        <div class="pw"><input id="lPass" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" class="eye" data-eye="lPass" aria-label="Show password">Show</button></div>
+        <div class="err" data-for="lPass"></div>
+        <div class="row"><button type="button" class="link" id="forgotBtn">Forgot password?</button></div>
+        <button class="clay" type="submit">Log in</button>
+      </form>
+
+      <form id="signupForm" novalidate hidden>
+        <h2>CREATE ACCOUNT</h2>
+        <p class="sub">We'll send a 6-digit code to verify your email.</p>
+        <label for="sName">Full name</label>
+        <input id="sName" type="text" autocomplete="name" placeholder="Your name">
+        <div class="err" data-for="sName"></div>
+        <label for="sEmail">Email</label>
+        <input id="sEmail" type="email" autocomplete="email" placeholder="you@family.com">
+        <div class="err" data-for="sEmail"></div>
+        <label for="sPass">Password</label>
+        <div class="pw"><input id="sPass" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" class="eye" data-eye="sPass" aria-label="Show password">Show</button></div>
+        <div class="err" data-for="sPass"></div>
+        <button class="clay" type="submit">Create account</button>
+      </form>
+
+      <div class="divider">or</div>
+      <button class="clay dark" id="googleBtn" type="button">
+        <svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6C12.3 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.8c-.5-1.5-.8-3-.8-4.8s.3-3.3.8-4.8l-7.8-6C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4-13.6-9.8l-7.8 6C6.5 42.6 14.6 48 24 48z"/></svg>
+        Continue with Google
+      </button>
+      <p class="hint" id="switchRow"></p>
+    </div>
+
+    <!-- OTP -->
+    <div id="otp" class="view">
+      <h2>CHECK YOUR EMAIL</h2>
+      <p class="sub">Enter the 6-digit code sent to <strong id="otpEmail"></strong>.</p>
+      <div class="otp" id="otpBoxes">
+        <input maxlength="1" inputmode="numeric" aria-label="Digit 1">
+        <input maxlength="1" inputmode="numeric" aria-label="Digit 2">
+        <input maxlength="1" inputmode="numeric" aria-label="Digit 3">
+        <input maxlength="1" inputmode="numeric" aria-label="Digit 4">
+        <input maxlength="1" inputmode="numeric" aria-label="Digit 5">
+        <input maxlength="1" inputmode="numeric" aria-label="Digit 6">
+      </div>
+      <div class="err" id="otpErr"></div>
+      <button class="clay" id="verifyBtn" type="button">Verify email</button>
+      <p class="hint">Didn't get it? <button class="link" id="resendBtn" type="button">Resend code</button></p>
+      <p class="hint"><button class="link" id="otpBack" type="button">Back</button></p>
+    </div>
+
+    <!-- FORGOT -->
+    <form id="forgot" class="view" novalidate>
+      <h2>RESET PASSWORD</h2>
+      <p class="sub">We'll email you a link to set a new password.</p>
+      <label for="fEmail">Email</label>
+      <input id="fEmail" type="email" autocomplete="email" placeholder="you@family.com">
+      <div class="err" data-for="fEmail"></div>
+      <button class="clay" type="submit">Send reset email</button>
+      <p class="hint"><button class="link" id="forgotBack" type="button">Back to login</button></p>
+    </form>
+
+    <!-- PROFILE -->
+    <div id="profile" class="view">
+      <div class="profile">
+        <div class="avatar" id="avatar">BD</div>
+        <div>
+          <div class="pname" id="pName">Family member</div>
+          <div class="pmail" id="pMail">member@family.com</div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>VERIFIED</b><span>Email status</span></div>
+        <div class="stat"><b>ACTIVE</b><span>Session</span></div>
+      </div>
+      <button class="clay" id="openHomeBtn" type="button">Open home page</button>
+      <button class="clay" id="logoutBtn" type="button">Log out</button>
+    </div>
+  <div class="divider">or</div>
+  <button class="guest" id="guestBtn" type="button">Use ΔBD FAMILY WEB as a Guest</button>
+  </section>
+  <div class="hero" aria-hidden="true">
+    <canvas id="space" class="space" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <p>Welcome to</p>
+      <h3>ΔBD FAMILY WEB</h3>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="authToast" role="status"></div>
+
+</template>
+
+<div class="screen hidden" id="homeScreen">
+  <header>
+    <h1 class="brand">ΔBD <span class="web">FAMILY WEB</span></h1>
+    <div class="header-row">
+      <div class="icon-stack">
+        <button class="icon-btn" type="button" id="aboutBtn" aria-label="About us" title="About us"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="0.6" fill="currentColor"/></svg></button>
+        <button class="icon-btn" type="button" id="helpBtn" aria-label="Help" title="Help"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.9"/><circle cx="12" cy="16.6" r="0.6" fill="currentColor"/></svg></button>
+      </div>
+      <div class="search-wrap">
+      <input class="search-input" id="homeSearch" type="search" placeholder="Search" autocomplete="off" aria-label="Search">
+      <div class="search-results" id="searchResults" role="listbox"></div>
+    </div>
+      <nav class="actions" aria-label="Main">
+        <button class="white-clay" type="button" id="addBtn">Projects</button>
+        <button class="icon-btn" type="button" id="profileBtn" aria-label="Profile" title="Profile"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.7-3.6 3.7-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <p class="hint" id="hint">Drag to explore the galaxy. Ctrl + scroll or pinch to zoom between planets and deep space. Tap a planet or object to visit it. Tap a crest to open its family.</p>
+
+  <div class="zoom-ctrl" aria-label="Zoom controls">
+    <button class="white-clay zoom-btn" id="zoomIn" type="button" aria-label="Zoom in">+</button>
+    <button class="white-clay zoom-btn" id="zoomOut" type="button" aria-label="Zoom out">&minus;</button>
+    <button class="white-clay zoom-btn" id="zoomReset" type="button" aria-label="Reset zoom">Reset</button>
+  </div>
+
+  <button class="icon-btn fs-btn" type="button" id="fsHome" aria-label="Full screen view" title="Full screen view">
+    <svg class="i-enter" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    <svg class="i-exit" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+  </button>
+  <div class="tip" id="tip" role="status"></div>
+</div>
+
+<!-- Help: step by step guide -->
+<div class="modal hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="hpTitle">
+  <div class="modal-card help-card">
+    <p class="lbl hp-count" id="hpCount"></p>
+    <div class="hp-stage" id="hpStage"></div>
+    <h2 id="hpTitle"></h2>
+    <p class="hp-text" id="hpText"></p>
+    <div class="hp-dots" id="hpDots"></div>
+    <div class="hp-nav">
+      <button class="white-clay dark" type="button" id="hpPrev">Back</button>
+      <button class="white-clay dark" type="button" id="hpClose">Close</button>
+      <button class="white-clay" type="button" id="hpNext">Next</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Projects page -->
+<section class="screen page hidden" id="projectScreen" aria-labelledby="projectsTitle">
+  <div class="page-head">
+    <div>
+      <p class="page-brand">ΔBD <span class="web">FAMILY WEB</span></p>
+      <h1 class="page-title" id="projectsTitle">Projects</h1>
+    </div>
+    <div class="page-actions">
+      <button class="icon-btn" type="button" id="aboutBtnProjects" aria-label="About us" title="About us"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="0.6" fill="currentColor"/></svg></button>
+      <button class="icon-btn" type="button" id="settingsBtn" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+      <button class="white-clay" type="button" id="newProjectBtn">+ Add new project</button>
+      <button class="white-clay dark" type="button" id="backBtn">Back</button>
+    </div>
+  </div>
+  <div class="page-body">
+    <p class="empty" id="emptyMsg">No projects yet. Tap "+ Add new project" to start.</p>
+    <div class="project-grid" id="projectGrid"></div>
+  </div>
+</section>
+
+<!-- Family tree (web thread) -->
+<section class="screen tree hidden" id="treeScreen" aria-label="Family tree">
+  <canvas id="treeCanvas"></canvas>
+  <div class="tree-head">
+    <div>
+      <p class="page-brand">ΔBD <span class="web">FAMILY WEB</span></p>
+      <h1 class="page-title" id="treeTitle">Family tree</h1>
+    </div>
+    <div class="tree-mark-area">
+      <button class="white-clay dark" type="button" id="treeBackBtn">Back</button>
+    </div>
+    <div class="page-actions" id="treeTools">
+      
+      
+        <button class="white-clay" type="button" id="addPersonBtn">+ Add yourself</button>
+      <div class="tools-bar">
+      <div class="tools-slide">
+      <button class="icon-btn" type="button" id="undoBtn" aria-label="Undo" title="Undo (Ctrl+Z)" disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button class="icon-btn" type="button" id="redoBtn" aria-label="Redo" title="Redo (Ctrl+Y)" disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+      <button class="icon-btn" type="button" id="restoreLayoutBtn" aria-label="Restore previous layout" title="Restore previous layout" disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg></button>
+      <button class="icon-btn" type="button" id="arrangeBtn" aria-label="Arrange by generation" title="Arrange by generation"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1.2"/><rect x="3" y="16" width="6" height="5" rx="1.2"/><rect x="15" y="16" width="6" height="5" rx="1.2"/><path d="M12 8v4M6 16v-4h12v4"/></svg></button>
+      <button class="icon-btn" type="button" id="langBtn" aria-label="Language" title="Language"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></button>
+      <button class="icon-btn" type="button" id="viewBtn" aria-pressed="false" aria-label="View only" title="View only"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+      </div>
+      <button class="icon-btn tools-toggle" type="button" id="toolsToggleBtn" aria-expanded="true" aria-controls="treeTools" aria-label="Hide tools" title="Hide tools"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"/></svg></button>
+      <div class="abd-ai-side" id="abdAiSide">
+  <button class="abd-ai-toggle" id="abdAiToggle" type="button" aria-label="Show ABD AI" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+  <button class="abd-ai-btn abd-ai-pill" id="abdAiBtn" type="button" aria-label="Open ABD AI assistant" aria-expanded="false" aria-controls="abdAiPanel">
+  <span class="abd-ai-spark" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
+  <span class="abd-ai-text">ABD AI</span>
+  <span class="abd-ai-dot" aria-hidden="true"></span>
+</button>
+</div>
+      </div>
+      
+      
+      
+    </div>
+  </div>
+  <p class="tree-hint" id="treeHint"></p>
+  <div class="tree-dock" id="treeDock" role="toolbar" aria-label="Family tools">
+  <button class="icon-btn fs-btn" type="button" id="fsTree" aria-label="Full screen view" title="Full screen view">
+    <svg class="i-enter" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    <svg class="i-exit" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+  </button>
+  <button class="icon-btn news-btn" type="button" id="newsBtn" aria-label="News and details" title="News and details"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h13v12a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V6z"/><path d="M17 10h3v8a2 2 0 0 1-2 2"/><path d="M8 10h5M8 13h5M8 16h3"/></svg></button>
+  
+  <button class="icon-btn relation-btn" type="button" id="relationBtn" aria-label="How are they related" title="How are they related"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.5"/><circle cx="16" cy="16" r="3.5"/><path d="M10.5 10.5l3 3"/></svg></button>
+  <button class="icon-btn tree-help-btn" type="button" id="treeHelpBtn" aria-label="How to use" title="How to use"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button>
+  <button class="icon-btn clan-btn" type="button" id="treeClanBtn" aria-label="Clan view (this project's galaxy)" title="Clan view">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><path d="M12 3c-2.5 3-2.5 6 0 9s2.5 6 0 9"/><path d="M3 12c3-2.5 6-2.5 9 0s6 2.5 9 0"/></svg>
+  </button>
+  <button class="icon-btn ai-overview-btn" type="button" id="aiOverviewBtn" aria-label="AI overview" title="AI overview">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>
+  </button>
+  </div>
+
+<!-- ABD AI floating assistant -->
+
+
+
+  <button class="icon-btn clan-btn" type="button" id="clanViewBtn" aria-label="Clan view (galaxy)" title="Clan view (galaxy)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2.6" fill="currentColor"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(-25 12 12)"/><circle cx="19.2" cy="8.6" r="1.3" fill="currentColor"/><circle cx="4.8" cy="15.4" r="1.3" fill="currentColor"/></svg></button>
+  <div class="person-card" id="personCard" role="dialog" aria-live="polite">
+    <div class="pc-head">
+      <div class="pc-photo-wrap">
+        <div class="pc-photo" id="pcPhoto"></div>
+        <span class="pc-gender" id="pcGender" aria-hidden="true"></span>
+      </div>
+      <div class="pc-head-text">
+        <h3 id="pcName"></h3>
+        <p id="pcInfo"></p>
+        <p id="pcDates"></p>
+      </div>
+      <button class="pc-family-btn" type="button" id="pcFamilyBtn" aria-label="Full family view" title="Full family view">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+      </button>
+    </div>
+    <p id="pcBio" class="pc-bio"></p>
+    <div class="pc-rel-list" id="pcRelList"></div>
+    <div class="person-card-actions">
+      <button class="white-clay" type="button" id="pcAddRelative">Add relative</button>
+      <button class="white-clay dark" type="button" id="pcDelete">Delete</button>
+      <button class="white-clay" type="button" id="pcModify">Modify</button>
+      <button class="white-clay dark" type="button" id="pcClose">Close</button>
+    </div>
+  </div>
+</section>
+
+<!-- Clan or family members -->
+<div class="modal hidden" id="groupModal" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <div class="modal-card modal-scroll">
+    <p class="lbl" id="gKind"></p>
+    <h2 id="gTitle"></h2>
+    <p class="group-sub" id="gSub"></p>
+    <div class="member-list" id="gList"></div>
+    <div class="form-actions">
+      <button class="white-clay dark" type="button" id="gClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- AI overview: prepares a summary of the tree and a question for chat -->
+<div class="modal hidden" id="aiOverviewModal" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+  <div class="modal-card">
+    <p class="lbl">AI overview</p>
+    <h2 id="aiTitle">Explain this family tree</h2>
+    <p class="group-sub">Copy the question below and paste it into chat. Chat will explain the family tree web.</p>
+    <textarea id="aiOverviewText" class="ai-text" readonly rows="12"></textarea>
+    <div class="form-actions" style="margin-top:14px;">
+      <button class="white-clay dark" type="button" id="aiCopy">Copy</button>
+      <button class="white-clay dark" type="button" id="aiClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Full family view: every relative of the person, full screen and scrollable -->
+<div class="modal hidden" id="familyViewModal" role="dialog" aria-modal="true" aria-labelledby="fvTitle">
+  <div class="modal-card guide-page family-page">
+    <div class="rel-topbar">
+      <div class="rel-topbrand">
+        <div class="brand">ΔBD <span class="web">FAMILY WEB</span></div>
+        <div class="rel-proj" id="fvProjName"></div>
+      </div>
+      <button class="white-clay dark rel-back" type="button" id="fvBack">Back</button>
+    </div>
+    <p class="lbl" id="fvKind">Full family</p>
+    <h2 id="fvTitle"></h2>
+    <p class="fam-sec-title">Own family</p>
+    <div class="pc-rel-list" id="fvRelList"></div>
+    <div id="fvSections"></div>
+    <div class="form-actions" style="margin-top:18px;">
+      <button class="white-clay dark" type="button" id="fvClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add person form -->
+<div class="modal hidden" id="personModal" role="dialog" aria-modal="true" aria-labelledby="pModalTitle">
+  <div class="modal-card modal-scroll">
+    <h2 id="pModalTitle">Add family or friend</h2>
+    <form id="personForm" novalidate>
+      <div class="field-row">
+        <div class="field">
+          <label for="pFirst">First name</label>
+          <input class="input" id="pFirst" type="text" placeholder="First name" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="pLast">Last name</label>
+          <input class="input" id="pLast" type="text" placeholder="Last name" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="pClan">Clan name</label>
+        <input class="input" id="pClan" type="text" list="clanList" placeholder="Type a clan name" autocomplete="off" maxlength="24">
+        <datalist id="clanList"></datalist>
+      </div>
+
+      <div class="field">
+        <span class="lbl">Gender</span>
+        <div class="choices">
+          <label class="chip"><input type="radio" name="gender" value="male"><span>Male</span></label>
+          <label class="chip"><input type="radio" name="gender" value="female"><span>Female</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="lbl">Status</span>
+        <div class="choices">
+          <label class="chip"><input type="radio" name="status" value="living"><span>Living</span></label>
+          <label class="chip"><input type="radio" name="status" value="deceased"><span>Deceased</span></label>
+        </div>
+      </div>
+
+      <div class="field is-hidden" id="sameParentsField">
+        <label class="link-row" for="samePar">
+          <input type="checkbox" id="samePar">
+          <span>Same parents (same father and mother as the person they are connected to)</span>
+        </label>
+      </div>
+
+      <div class="field">
+        <span class="lbl">Date of birth (optional)</span>
+        <input class="input" id="pDob" type="date">
+      </div>
+
+      <div class="field">
+        <span class="lbl">Date of death (optional)</span>
+        <input class="input" id="pDeath" type="date">
+      </div>
+
+      <div class="field">
+        <span class="lbl">Marriage date (optional)</span>
+        <input class="input" id="pMarriage" type="date">
+      </div>
+
+      <div class="field">
+        <span class="lbl">Biography (optional)</span>
+        <textarea class="input" id="pBio" rows="4" maxlength="1000" placeholder="A few words about this person"></textarea>
+      </div>
+
+      <details class="field local-names" id="localNamesBox">
+        <summary class="lbl">Names in other languages (optional)</summary>
+        <div id="localNameRows"></div>
+      </details>
+
+      <div class="field">
+        <span class="lbl">Photo</span>
+        <div class="photo-row">
+          <div class="photo-prev">
+            <img id="pPreview" class="is-hidden" alt="Selected photo">
+            <span id="pPlaceholder">No photo</span>
+          </div>
+          <div class="photo-btns">
+            <button class="white-clay dark" type="button" id="galleryBtn">From gallery</button>
+            <button class="white-clay dark" type="button" id="fileBtn">From files</button>
+          </div>
+        </div>
+        <input type="file" id="pGalleryInput" accept="image/*" class="sr-only-file" tabindex="-1" aria-hidden="true">
+        <input type="file" id="pFileInput" accept="image/*,.heic,.heif,.webp" class="sr-only-file" tabindex="-1" aria-hidden="true">
+      </div>
+
+      <div class="field" id="linkGroup">
+        <span class="lbl">Connect to and choose the relation</span>
+        <div class="link-list" id="pLinks"></div>
+      </div>
+
+      <div class="field is-hidden" id="childOrderGroup">
+        <span class="lbl">Child order (set the number for each child)</span>
+        <div id="pChildOrderList" class="child-order-list"></div>
+      </div>
+
+      <p class="form-error" id="pError" role="alert"></p>
+      <div class="form-actions">
+        <button class="clay" type="submit">Save to web</button>
+        <button class="white-clay dark" type="button" id="pCancel">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Settings: import and export -->
+<section class="screen page hidden" id="settingsScreen" aria-labelledby="settingsTitle">
+  <div class="page-head">
+    <div>
+      <p class="page-brand">ΔBD <span class="web">FAMILY WEB</span></p>
+      <h1 class="page-title" id="settingsTitle">Settings</h1>
+    </div>
+    <div class="page-actions">
+      <button class="white-clay dark" type="button" id="settingsBackBtn">Back</button>
+    </div>
+  </div>
+  <div class="page-body settings-grid">
+    <section class="setting-card" aria-labelledby="exportTitle">
+      <h2 id="exportTitle">Export data</h2>
+      <p id="exportDesc">Saves every project, with its clan and family members and their relations, as a file on this device. The file name includes the date.</p>
+      <div class="row">
+        <button class="clay" type="button" id="exportCsvBtn" style="width:auto;padding:14px 22px">Export as CSV</button>
+        <button class="clay" type="button" id="exportJsonBtn" style="width:auto;padding:14px 22px">Export as JSON</button>
+      </div>
+      <p class="form-error" id="exportMsg" role="status"></p>
+      <button class="white-clay dark" type="button" id="showTextBtn" style="margin-top:12px">Show data as text</button>
+      <textarea class="input is-hidden" id="exportBox" rows="8" readonly style="margin-top:12px;font-family:monospace;font-size:0.8rem"></textarea>
+    </section>
+    <section class="setting-card" id="importCard" aria-labelledby="importTitle">
+      <h2 id="importTitle">Import data</h2>
+      <p>Choose a CSV or JSON file. Each person in it is added to the project named in the file, and a project that does not exist yet is created.</p>
+      <div class="row">
+        <button class="white-clay dark" type="button" id="chooseFileBtn">Choose file</button>
+        <span class="file-name" id="chosenName">No file chosen</span>
+      </div>
+      <input type="file" id="importInput" accept=".csv,.json,text/csv,application/json" class="sr-only-file" tabindex="-1" aria-hidden="true">
+      <div class="import-preview" id="importPreview"></div>
+      <div class="form-actions">
+        <button class="clay is-hidden" type="button" id="importBtn" disabled>Import into projects</button>
+      </div>
+      <p class="form-error" id="importMsg" role="status"></p>
+    </section>
+  </div>
+</section>
+
+<!-- Shared project (read-only, opened from a shared link) -->
+<section class="screen page hidden" id="sharedScreen" aria-labelledby="sharedTitle">
+  <div class="page-head">
+    <div>
+      <p class="page-brand">ΔBD <span class="web">FAMILY WEB</span></p>
+      <h1 class="page-title" id="sharedTitle">Shared project</h1>
+    </div>
+    <div class="page-actions">
+      <button class="white-clay dark" type="button" id="sharedBackBtn">Back</button>
+    </div>
+  </div>
+  <div class="page-body about-body">
+    <section class="setting-card">
+      <p id="sharedDesc"></p>
+    </section>
+    <div class="member-list" id="sharedList"></div>
+  </div>
+</section>
+
+<!-- Language picker -->
+<div class="modal hidden" id="langModal" role="dialog" aria-modal="true" aria-labelledby="langTitle">
+  <div class="modal-card">
+    <h2 id="langTitle">Language</h2>
+    <div class="member-list" id="langList"></div>
+    <div class="form-actions">
+      <button class="white-clay dark" type="button" id="langClose">Close</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="side-scrim" id="profileScrim"></div>
+<aside class="side-page" id="profilePage" aria-label="Profile">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+    <h2 style="margin:0;font-family:Audiowide,Sora,sans-serif;font-weight:400;font-size:1.25rem;">Profile</h2>
+  </div>
+  <div class="profile-card">
+  <div id="profileAvatar" style="width:56px;height:56px;border-radius:50%;background:#0b0b0b;color:var(--green,#3cff7a);border:1px solid rgba(60,255,122,.35);display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:600;margin:0 auto 8px;"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#8b918e" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.7-3.6 3.7-5.6 7.2-5.6s6.5 2 7.2 5.6"/></svg></div>
+  <p id="profileShownName" style="text-align:center;margin:0 0 4px;font-family:Audiowide,Sora,sans-serif;font-size:1rem;">Guest</p>
+  <p style="text-align:center;font-size:.8rem;color:var(--muted,#8b918e);margin:0 0 10px;">Not linked to a Google account</p>
+  </div>
+  <div class="auth-row" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+    <button class="white-clay dark" type="button" id="sideLoginBtn" aria-label="Login" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 8px;width:100%;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg><span>Login</span></button>
+    <button class="white-clay dark" type="button" id="sideSignoutBtn" aria-label="Sign out" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 8px;width:100%;"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Sign out</span></button>
+  </div>
+  <div class="profile-card" style="padding:10px 14px;border:1px solid rgba(60,255,122,.18);">
+    <button class="white-clay dark" type="button" id="profileProjectsRow" style="display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:14px;padding:10px 16px;"><span style="display:flex;align-items:center;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:10px;flex:none;color:var(--green);"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Projects</span></span><span id="profileProjectCount" style="min-width:34px;text-align:center;padding:4px 12px;border-radius:999px;background:rgba(60,255,122,.14);color:var(--green);font-weight:600;">0</span></button>
+    <button class="white-clay dark" type="button" id="profileClansRow" style="display:flex;justify-content:space-between;align-items:center;width:100%;padding:10px 16px;"><span style="display:flex;align-items:center;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right:10px;flex:none;color:var(--green);"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><circle cx="12" cy="12" r="2.2"/></svg><span>Clans</span></span><span id="profileClanCount" style="min-width:34px;text-align:center;padding:4px 12px;border-radius:999px;background:rgba(60,255,122,.14);color:var(--green);font-weight:600;">0</span></button>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:4px;">
+    <button class="white-clay dark" type="button" id="profileHelp"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="vertical-align:-4px;margin-right:8px;"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.9"/><circle cx="12" cy="16.6" r="0.6" fill="currentColor"/></svg>Help &amp; Support</button>
+    <button class="white-clay dark" type="button" id="profileAbout"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="vertical-align:-4px;margin-right:8px;"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="0.6" fill="currentColor"/></svg>About us</button>
+    <button class="white-clay dark" type="button" id="profileLanguage"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="vertical-align:-4px;margin-right:8px;"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>Language</button>
+    <button class="white-clay dark" type="button" id="profileShare"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px;margin-right:8px;"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.3 10.8l7.4-4.6M8.3 13.2l7.4 4.6"/></svg>Share project</button>
+    <button class="white-clay dark" type="button" id="profileSettings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px;margin-right:8px;"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+    <button class="white-clay dark" type="button" id="profileLogout" style="display:none;"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-4px;margin-right:8px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Log out</button>
+  </div>
+  <p class="side-version" style="margin-top:auto;padding-top:8px;text-align:center;font-size:.8rem;font-weight:600;">v2.3 - updated on 22 DEC 2026</p>
+</aside>
+
+<!-- Share page: a link for each saved project -->
+<section class="screen page hidden" id="profileSharePage" aria-labelledby="profileShareTitle">
+  <div class="page-head">
+    <div>
+      <p class="page-brand">ΔBD <span class="web">FAMILY WEB</span></p>
+      <h1 class="page-title" id="profileShareTitle">Share project</h1>
+    </div>
+    <div class="page-actions">
+      <button class="white-clay dark" type="button" id="profileShareBack">Back</button>
+    </div>
+  </div>
+  <div class="page-body" id="profileShareItems"></div>
+</section>
+
+<!-- Birth order of a child under a parent: Child 1 to Child 10 -->
+<div class="modal hidden" id="childOrderModal" role="dialog" aria-modal="true" aria-labelledby="childOrderTitle">
+  <div class="modal-card">
+    <h2 id="childOrderTitle">Which child?</h2>
+    <div id="childOrderList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;"></div>
+    <div class="form-actions">
+      <button class="white-clay dark" type="button" id="childOrderClose">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Choose the relation before adding a relative -->
+<div class="modal hidden" id="relPickModal" role="dialog" aria-modal="true" aria-labelledby="relPickTitle">
+  <div class="modal-card">
+    <h2 id="relPickTitle">Add relative</h2>
+    <div class="member-list" id="relPickList"></div>
+    <div class="form-actions">
+      <button class="white-clay dark" type="button" id="relPickClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- How to use: guide for the family tree screen -->
+<div class="modal hidden" id="treeHelpModal" role="dialog" aria-modal="true" aria-label="How to use the family tree">
+  <div class="modal-card guide-page">
+    <h3 class="th-group">Add people</h3>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div><div class="th-title">+ Add yourself</div><div class="th-text">Tap it to add yourself first.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><div><div class="th-title">Change me</div><div class="th-text">Make someone else in the tree you.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><div><div class="th-title">Add relative</div><div class="th-text">Tap a person, then Add relative, to add their family.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><div><div class="th-title">Parents</div><div class="th-text">Choose Parents to add a mother or father.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span><div><div class="th-title">Spouse</div><div class="th-text">Choose Spouse to add a husband or wife.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><path d="M7 21v-4a5 5 0 0 1 10 0v4"/></svg></span><div><div class="th-title">Child</div><div class="th-text">If there are two spouses, pick the other parent first.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span><div><div class="th-title">Same parents</div><div class="th-text">For brothers and sisters with the same parents, tick Same parents.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="4" rx="1"/><rect x="3" y="18" width="6" height="4" rx="1"/><rect x="15" y="18" width="6" height="4" rx="1"/><path d="M12 6v6M6 18v-6h12v6"/></svg></span><div><div class="th-title">Child numbers</div><div class="th-text">Children are numbered automatically. Change the order in Modify.</div></div></div>
+    <h3 class="th-group">Person card</h3>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg></span><div><div class="th-title">Tap a person</div><div class="th-text">Opens their card with details and relations.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></span><div><div class="th-title">Modify</div><div class="th-text">Change a person’s details or child order.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></span><div><div class="th-title">Delete</div><div class="th-text">Removes a person from the tree.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg></span><div><div class="th-title">Full family</div><div class="th-text">Shows the person's own family, plus their paternal and maternal relatives, grouped by side.</div></div></div>
+    <h3 class="th-group">Buttons</h3>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span><div><div class="th-title">Undo and Redo</div><div class="th-text">Undo or redo a mistake (Ctrl+Z and Ctrl+Y).</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span><div><div class="th-title">Restore layout</div><div class="th-text">Go back to the layout from before the last arrange.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="4" rx="1"/><rect x="3" y="18" width="6" height="4" rx="1"/><rect x="15" y="18" width="6" height="4" rx="1"/><path d="M12 6v6M6 18v-6h12v6"/></svg></span><div><div class="th-title">Arrange by generation</div><div class="th-text">Lines people up by generation.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><div><div class="th-title">Clan view</div><div class="th-text">Opens the clan galaxy. Tap a clan to see its members.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h13v12a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2V6z"/><path d="M17 10h3v8a2 2 0 0 1-2 2"/><path d="M8 10h5M8 13h5M8 16h3"/></svg></span><div><div class="th-title">Newspaper</div><div class="th-text">Birthdays and anniversaries this month, and clan totals.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3.5"/><circle cx="16" cy="16" r="3.5"/><path d="M10.5 10.5l3 3"/></svg></span><div><div class="th-title">How are they related</div><div class="th-text">Pick two people to see how they are connected.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><div><div class="th-title">How to use</div><div class="th-text">Opens this guide.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg></span><div><div class="th-title">Full screen</div><div class="th-text">Hides the buttons so you can focus on the tree.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg></span><div><div class="th-title">ABD AI</div><div class="th-text">Tap ABD AI to ask questions about the website and its family records. It appears when the tools are hidden.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg></span><div><div class="th-title">Hide tools</div><div class="th-text">Tap the arrow beside + Add yourself to hide or show the toolbar.</div></div></div>
+    <h3 class="th-group">Moving around</h3>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M12 2v20M5 9l-3 3 3 3M19 9l3 3-3 3M9 5l3-3 3 3M15 19l-3 3-3-3"/></svg></span><div><div class="th-title">Drag and zoom</div><div class="th-text">Drag to look around or move a person. Pinch, or hold Ctrl and scroll, to zoom.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg></span><div><div class="th-title">Clan view zoom</div><div class="th-text">In Clan view, use + and − to zoom, and Reset to return to the start.</div></div></div>
+    <h3 class="th-group">Home and projects</h3>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg></span><div><div class="th-title">+ Add new project</div><div class="th-text">On the home page, press it to start a new project.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg></span><div><div class="th-title">Search</div><div class="th-text">Use the search bar on the home page to find a clan, a family name or a person.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg></span><div><div class="th-title">Keep a copy</div><div class="th-text">Projects are kept while the page is open. Export your data from Settings to keep a copy.</div></div></div>
+    <div class="th-row"><span class="th-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg></span><div><div class="th-title">Share</div><div class="th-text">Use the ⋮ menu on a project to get a read-only link. Anyone with the link can view it, but cannot change it.</div></div></div>
+    <div class="form-actions" style="margin-top:18px;">
+      <button class="white-clay dark" type="button" id="treeHelpClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- News and details of the family web -->
+<div class="modal hidden" id="newsModal" role="dialog" aria-modal="true" aria-labelledby="newsTitle">
+  <div class="modal-card help-card">
+    <div class="rel-topbar">
+      <div class="rel-topbrand">
+        <div class="brand">ΔBD <span class="web">FAMILY WEB</span></div>
+        <div class="rel-proj" id="newsProjName"></div>
+      </div>
+      <button class="white-clay dark rel-back" type="button" id="newsBack">Back</button>
+    </div>
+    <h2 id="newsTitle">News and details</h2>
+    <div class="news-hero" id="newsHero"></div>
+    <div class="news-stats" id="newsStats"></div>
+    <h3 class="th-group">Latest news</h3>
+    <div id="newsList"></div>
+    <h3 class="th-group">Clans · tap a name to open its generation view</h3>
+    <div id="newsClans"></div>
+    <div class="form-actions" style="margin-top:18px;">
+      <button class="white-clay dark" type="button" id="newsClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- How are they related: connection between two people -->
+<div class="modal hidden" id="relationModal" role="dialog" aria-modal="true" aria-labelledby="relationTitle">
+  <div class="modal-card rel-sheet">
+    <div class="rel-topbar">
+      <div class="rel-topbrand">
+        <div class="brand">ΔBD <span class="web">FAMILY WEB</span></div>
+        <div class="rel-proj" id="relProjName"></div>
+      </div>
+      <button class="white-clay dark rel-back" type="button" id="relBack">Back</button>
+    </div>
+    <div class="rel-head">
+      <span class="rel-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.5"/><circle cx="16" cy="16" r="3.5"/><path d="M10.5 10.5l3 3"/></svg></span>
+      <div class="rel-titles">
+        <h2 id="relationTitle">Connections</h2>
+        <div class="rel-motto">How are they related</div>
+      </div>
+    </div>
+    <p class="rel-sub">Pick two people from the family.</p>
+    <label class="lbl" for="relSearchA">First person</label>
+    <input type="search" class="rel-search" id="relSearchA" placeholder="Search a name" autocomplete="off">
+    <div class="rel-people" id="relA"></div>
+    <div class="rel-swap-row">
+      <button class="rel-swap" type="button" id="relSwap" aria-label="Swap the two people" title="Swap the two people">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M3 8l4-4 4 4"/><path d="M17 20V4M13 16l4 4 4-4"/></svg>
+        Swap
+      </button>
+    </div>
+    <label class="lbl" for="relSearchB">Second person</label>
+    <input type="search" class="rel-search" id="relSearchB" placeholder="Search a name" autocomplete="off">
+    <div class="rel-people" id="relB"></div>
+    <div class="rel-go">
+      <button class="white-clay" type="button" id="relShow">Show relation</button>
+    </div>
+    <div id="relResult" class="rel-result"></div>
+    <div class="rel-go">
+      <button class="white-clay dark" type="button" id="relationClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Undo bar for a project being deleted -->
+<div class="undo-bar is-hidden" id="pendingBar" role="status" aria-live="polite">
+  <span id="pendingText"></span>
+  <div class="undo-actions">
+    <button class="white-clay dark" type="button" id="pendingUndo">Undo</button>
+    <button class="white-clay" type="button" id="pendingNow">Delete now</button>
+  </div>
+</div>
+
+<!-- Each project's own galaxy (clan view) -->
+<section class="screen tree hidden" id="pgScreen" aria-label="Project clan view">
+  <canvas id="pgCanvas"></canvas>
+  <div class="tree-head">
+    <div>
+      <p class="page-brand">ΔBD <span class="web">FAMILY WEB</span></p>
+      <h1 class="page-title" id="pgTitle">Clan view</h1>
+    </div>
+    <div class="page-actions">
+      <button class="white-clay dark" type="button" id="pgBackBtn">Back</button>
+    </div>
+  </div>
+  <p class="tree-hint" id="pgHint"></p>
+  <button class="icon-btn fs-btn" type="button" id="fsPg" aria-label="Full screen view" title="Full screen view">
+    <svg class="i-enter" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    <svg class="i-exit" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+  </button>
+  <div class="zoom-ctrl" aria-label="Zoom controls">
+    <button class="white-clay zoom-btn" id="pgZoomIn" type="button" aria-label="Zoom in">+</button>
+    <button class="white-clay zoom-btn" id="pgZoomOut" type="button" aria-label="Zoom out">&minus;</button>
+    <button class="white-clay zoom-btn" id="pgZoomReset" type="button" aria-label="Reset zoom">Reset</button>
+  </div>
+</section>
+
+<!-- Confirm delete -->
+<div class="modal hidden" id="confirmModal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+  <div class="modal-card">
+    <h2 id="confirmTitle">Are you sure?</h2>
+    <p class="group-sub" id="confirmText"></p>
+    <div class="form-actions">
+      <button class="clay" type="button" id="confirmYes">Yes, delete</button>
+      <button class="white-clay dark" type="button" id="confirmNo">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- About us -->
+<section class="screen page hidden" id="shareScreen" aria-labelledby="shareTitle">
+  <div class="page-head">
+    <div>
+      <p class="page-brand">ΔBD <span class="web">FAMILY WEB</span></p>
+      <h1 class="page-title" id="shareTitle">Share project</h1>
+    </div>
+    <div class="page-actions">
+      <button class="white-clay dark" type="button" id="shareBackBtn">Back</button>
+    </div>
+  </div>
+  <div class="page-body">
+    <p id="shareProjName" style="font-family:Audiowide,Sora,sans-serif;font-size:1.1rem;"></p>
+    <p style="font-size:.9rem;opacity:.8;">Anyone with this link can view the project. It is read-only.</p>
+    <textarea id="shareLinkBox" class="input" readonly rows="4" style="width:100%;"></textarea>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;">
+      <button class="white-clay dark" type="button" id="shareCopyBtn">Copy link</button>
+      <button class="white-clay dark" type="button" id="shareNativeBtn">Share…</button>
+    </div>
+  </div>
+</section>
+<section class="screen page hidden" id="historyScreen" aria-labelledby="histTitle">
+  <div class="page-head">
+    <div>
+      <p class="page-brand">ΔBD <span class="web">FAMILY WEB</span></p>
+      <h1 class="page-title" id="histTitle">Family history</h1>
+    </div>
+    <div class="page-actions">
+      <button class="white-clay dark" type="button" id="historyBackBtn">Back</button>
+    </div>
+  </div>
+  <div class="page-body hist-body">
+    <h2 class="hist-section">Family events by year</h2>
+    <div id="histEvents"></div>
+  </div>
+</section>
+<section class="screen page hidden" id="aboutScreen" aria-labelledby="aboutTitle">
+  <div class="page-head">
+    <div>
+      <p class="page-brand">ΔBD <span class="web">FAMILY WEB</span></p>
+      <h1 class="page-title" id="aboutTitle">About us</h1>
+    </div>
+    <div class="page-actions">
+      <button class="white-clay dark" type="button" id="aboutBackBtn">Back</button>
+    </div>
+  </div>
+  <div class="page-body about-body">
+    <section class="setting-card">
+      <h2>What is ΔBD Family Web?</h2>
+      <p>ΔBD Family Web lets you build your family tree as a web. Every person is a point, every connection is a thread, and every family or clan has its own crest. Your family, friends and their relations all join into one connected web, which you can explore like a galaxy.</p>
+    </section>
+    <section class="setting-card">
+      <h2>How it works</h2>
+      <p><strong>Home:</strong> The home page is a galaxy of family webs. Move around by dragging, scrolling or using the arrow keys. Zoom with Ctrl + scroll, pinch, the + and − buttons (hold them to keep zooming), or the + and − keys. Press 0 or Reset to return to the start.</p>
+      <p><strong>Space:</strong> Tap a planet, moon, exoplanet, galaxy or black hole to fly there. Zoom in close to see its name and its surface.</p>
+      <p><strong>Clans:</strong> Each clan you create appears in the galaxy with its own crest. Tap a clan to see its members and the clans related to it.</p>
+      <p><strong>Search:</strong> Use the search bar at the top of the home page to find a clan, a family name or a person.</p>
+      <p><strong>Projects:</strong> Press <em>+ Add new project</em> to start a project. Each project has its own family tree. Use the ⋮ menu on a project to rename, save, share a read-only link or delete it. Anyone with the link can view the shared project.</p>
+      <p><strong>Family tree:</strong> The first person you add is you (me). Add family and friends, then connect each one to people already in the web and choose how they are related: Father, Mother, Sibling, Friend, Spouse, Child or Other. When you add a child to someone who has a spouse, the child is linked to both parents automatically, and a new spouse is linked to the partner's children too. Each clan has its own ring colour (up to 60 different colours). Imported files are arranged automatically, one row per generation. Press the arrange icon at the top to tidy any web again, one row per generation. Tap a person to see their details, add a relative, delete or modify them. Drag a person to move them, and drag the background to look around.</p>
+      <p><strong>Undo and redo:</strong> Use the arrows at the top of the family tree page, or Ctrl + Z and Ctrl + Y, to step back and forward through added, edited, deleted or moved people.</p>
+      <p><strong>Clan view:</strong> Press the galaxy button on the family tree page to see that project's clans as crests in space. Tap a clan to see its members in generation order.</p>
+      <p><strong>Languages:</strong> Press the globe icon to show names and labels in English, Tamil, Malayalam, Arabic, Hindi, Japanese or Mandarin.</p>
+      <p><strong>Full screen:</strong> Press the corner button at the bottom left of the home page or the family tree page to hide the tools and see only the web. Press it again, or Esc, to bring them back.</p>
+      <p><strong>Help:</strong> Press the ? icon for a step by step guide with a small practice model you can try.</p>
+      <p><strong>Relatives:</strong> Give each person a first name, last name, clan, gender (male or female), status (living or deceased), and an optional photo from your gallery or files.</p>
+      <p><strong>Settings:</strong> Press the gear icon on the projects page to export all your data as CSV or JSON, or to import a file. An imported file adds its people to the project named in the file.</p>
+    </section>
+    <section class="setting-card created-card">
+      <h2>Created by</h2>
+      <div class="created-row">
+        <span class="author-logo" aria-hidden="true"><svg viewBox="0 0 48 48" width="44" height="44"><circle cx="24" cy="24" r="23" fill="#0b0b0b" stroke="#c0c0c0" stroke-width="1.5"/><circle cx="24" cy="18" r="7.5" fill="#d9d9d9"/><path d="M10 38c1.8-7.2 7.4-11 14-11s12.2 3.8 14 11" fill="#d9d9d9"/></svg></span>
+        <p class="created-name"><strong>ABDULLAH</strong></p>
+        <p class="created-date">12 NOV 2026</p>
+      </div>
+    </section>
+    <section class="setting-card">
+      <h2>Version</h2>
+      <p>v2.3 - updated on 22 DEC 2026</p>
+    </section>
+    <section class="setting-card">
+      <h2>Good to know</h2>
+      <p>Your projects, family members and clans are kept while this page is open. Export your data from Settings to keep a copy, and import it again later to restore it.</p>
+    </section>
+  </div>
+</section>
+
+<!-- Rename project -->
+<div class="modal hidden" id="renameModal" role="dialog" aria-modal="true" aria-labelledby="renameTitle">
+  <div class="modal-card">
+    <h2 id="renameTitle">Rename project</h2>
+    <form id="renameForm" novalidate>
+      <div class="field">
+        <label for="renTitle">Project title</label>
+        <input class="input" id="renTitle" type="text" autocomplete="off" maxlength="60">
+      </div>
+      <div class="field">
+        <label for="renDesc">Description</label>
+        <textarea class="input" id="renDesc" maxlength="300" placeholder="What is this project about?"></textarea>
+      </div>
+      <p class="form-error" id="renError" role="alert"></p>
+      <div class="form-actions">
+        <button class="clay" type="submit">Save name</button>
+        <button class="white-clay dark" type="button" id="renCancel">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Add project form -->
+<div class="modal hidden" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <h2 id="modalTitle">New project</h2>
+    <form id="projectForm" novalidate>
+      <div class="field">
+        <label for="projTitle">Project title</label>
+        <input class="input" id="projTitle" type="text" placeholder="Name your project" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="projDesc">Description</label>
+        <textarea class="input" id="projDesc" placeholder="What is this project about?"></textarea>
+      </div>
+      <p class="form-error" id="projError" role="alert"></p>
+      <div class="form-actions">
+        <button class="clay" type="submit">Create project</button>
+        <button class="white-clay dark" type="button" id="cancelProjectBtn">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+<!-- ABD AI full-screen page (top level, so no screen state can block it) -->
+<section class="abd-ai-panel" id="abdAiPanel" role="dialog" aria-label="ABD AI assistant">
+  <header class="abd-ai-head">
+    <button class="abd-ai-back" id="abdAiBack" type="button" aria-label="Back to the family tree">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      <span>Back</span>
+    </button>
+    <div class="abd-ai-titlebox">
+      <div class="abd-ai-title">ABD AI</div>
+      <div class="abd-ai-status"><i aria-hidden="true"></i> Online · Ready to help</div>
+    </div>
+    <button class="abd-ai-new" id="abdAiNew" type="button" aria-label="Start a new chat">New chat</button>
+    <button id="abdAiClose" type="button" hidden aria-label="Close ABD AI">&times;</button>
+  </header>
+  <div class="abd-ai-log" id="abdAiLog" aria-live="polite"></div>
+  <div class="abd-ai-chip" id="abdAiChip" hidden>
+    <img id="abdAiThumb" alt="Attached image">
+    <button type="button" id="abdAiChipX" aria-label="Remove image">&times;</button>
+  </div>
+  <div class="abd-ai-bar">
+    <button class="abd-ai-tool" id="abdAiImg" type="button" aria-label="Upload an image">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>
+    </button>
+    <input id="abdAiFile" type="file" accept="image/*" hidden>
+    <input id="abdAiInput" type="text" placeholder="Ask anything about ABD FAMILY WEB..." autocomplete="off" aria-label="Message ABD AI">
+    <button class="abd-ai-action" id="abdAiAction" type="button" aria-label="Voice input">
+      <svg class="ic-mic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      <svg class="ic-send" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    </button>
+  </div>
+</section>
+<script src="script.js"></script>
+<script>
+(function () {
+  var btn = document.getElementById("toolsToggleBtn");
+  var screen = document.getElementById("treeScreen");
+  if (!btn || !screen) return;
+  btn.addEventListener("click", function () {
+    var slide = screen.querySelector(".tools-slide");
+    var add = document.getElementById("addPersonBtn");
+    if (slide && add) {
+      slide.style.setProperty("--slide-w", (slide.offsetWidth + 6) + "px");
+      slide.style.setProperty("--slide-x", (-(add.offsetWidth + 6)) + "px");
+    }
+    var hidden = screen.classList.toggle("tools-hidden");
+    btn.setAttribute("aria-expanded", String(!hidden));
+    var label = hidden ? "Show tools" : "Hide tools";
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
+    btn.classList.toggle("is-collapsed", hidden);
+  });
+})();
+</script>
+
+
+</body>
+</html>
