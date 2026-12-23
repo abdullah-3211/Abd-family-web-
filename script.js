@@ -1,3 +1,4 @@
+const AUTH_CSS = "/* =====================================================================\n   \u0394BD Family Web: sign-in screen styles.\n\n   These rules are for markup inside the #authHost shadow root (see\n   script.js, authGate). style.css cannot reach that root, so this file\n   must be attached to it. Until that line is added, the sign-in form\n   renders with browser defaults, exactly as it does now.\n\n   To enable it, add this inside authGate() in script.js, after the\n   template is appended to root:\n\n     root.appendChild(Object.assign(document.createElement('link'),\n       { rel: 'stylesheet', href: 'auth.css' }));\n   ===================================================================== */\n\n:host {\n  --black: #000;\n  --card: #18181c;\n  --card-edge: #2a2a31;\n  --ink: #f4f4f5;\n  --muted: #8d8d96;\n  --green: #e6e6ea;\n  --green-dim: rgba(255, 255, 255, 0.22);\n  --field: #0e0e11;\n  --err: #ff7a7a;\n}\n\n*,\nhtml,\nbody { box-sizing: border-box; margin: 0; padding: 0; }\n\n#web { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }\nmain {\n  position: relative;\n  z-index: 1;\n  height: 100%;\n  display: grid;\n  place-items: center;\n  padding: 24px;\n}\n\n/* Sign-in card */\n.card {\n  position: relative;\n  width: min(330px, 100%);\n  background: linear-gradient(180deg, #202025, var(--card));\n  border: 1px solid var(--card-edge);\n  border-radius: 26px;\n  padding: 20px 18px 18px;\n  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.05);\n  animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;\n}\n@keyframes rise {\n  from { opacity: 0; transform: translateY(12px); }\n  to { opacity: 1; transform: none; }\n}\n@media (min-width: 900px) {\n  .card {\n    width: min(340px, 100%);\n    margin: auto;\n    background: none;\n    border: 0;\n    box-shadow: none;\n    padding: 24px;\n  }\n}\n\n.welcome { color: #fff; text-align: center; font-size: 15px; font-weight: 500; letter-spacing: 0.04em; margin-bottom: 6px; }\n.brand {\n  margin: 0 0 6px;\n  font-family: \"Orbitron\", sans-serif;\n  font-weight: 900;\n  font-size: 19px;\n  letter-spacing: 0.06em;\n  text-align: center;\n}\n.brand .g { color: var(--green); }\n.tagline { font-size: 14px; color: var(--muted); text-align: center; margin-bottom: 22px; }\n\n.view { display: none; }\n.view.active { display: block; animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }\n#auth.active { display: flex; flex-direction: column; }\n#googleBtn { order: 0; }\n.divider { order: 1; }\n#loginForm,\n#signupForm { order: 2; }\n#switchRow { order: 3; }\n\nh2 {\n  font-family: \"Orbitron\", sans-serif;\n  font-size: 17px;\n  font-weight: 700;\n  letter-spacing: 0.05em;\n  margin-bottom: 6px;\n  color: var(--green);\n}\n.sub { margin: 10px 0 18px; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.5; }\n\nlabel { display: block; font-size: 13px; color: var(--muted); margin: 14px 0 7px; }\ninput {\n  width: 100%;\n  background: var(--field);\n  border: 1px solid #222228;\n  color: var(--ink);\n  border-radius: 14px;\n  padding: 13px 15px;\n  font: inherit;\n  font-size: 15px;\n  outline: none;\n  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);\n  transition: border-color 0.2s, box-shadow 0.2s;\n}\ninput:focus {\n  border-color: var(--green);\n  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7), 0 0 0 3px rgba(255, 255, 255, 0.1);\n}\n.err { color: var(--err); font-size: 12.5px; min-height: 16px; margin-top: 6px; }\n\n.pw { position: relative; }\n.pw input { padding-right: 66px; }\n.eye {\n  position: absolute;\n  right: 8px;\n  top: 50%;\n  transform: translateY(-50%);\n  width: 50px;\n  height: 36px;\n  padding: 6px 8px;\n  border: 0;\n  border-radius: 8px;\n  cursor: pointer;\n  font: inherit;\n  font-size: 13px;\n  font-weight: 600;\n  color: var(--green);\n  background: none;\n  /* Carried over from the original, which applied a raised-button shadow\n     to this transparent toggle. Remove these lines if it looks wrong. */\n  box-shadow: inset 0 3px 5px rgba(255, 255, 255, 0.18), inset 0 -4px 6px rgba(0, 0, 0, 0.5), 0 4px 0 #0c0d0e, 0 8px 14px rgba(0, 0, 0, 0.5);\n  transition: transform 0.1s, box-shadow 0.1s;\n}\n.eye:hover { opacity: 0.75; }\n.eye:active {\n  transform: translateY(calc(-50% + 3px));\n  box-shadow: inset 0 3px 5px rgba(255, 255, 255, 0.12), inset 0 -3px 5px rgba(0, 0, 0, 0.5), 0 1px 0 #0c0d0e, 0 3px 6px rgba(0, 0, 0, 0.5);\n}\n.eye:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }\n\n.row { display: flex; justify-content: flex-end; margin-top: 6px; }\n.link {\n  background: none;\n  border: 0;\n  color: var(--green);\n  font: inherit;\n  font-size: 13.5px;\n  cursor: pointer;\n  padding: 4px 0;\n}\n.link:hover { text-decoration: underline; }\n\n/* White pill button (matches style.css .clay) */\n.clay {\n  position: relative;\n  display: block;\n  width: 100%;\n  margin-top: 18px;\n  border: 0;\n  cursor: pointer;\n  font-family: \"Exo 2\", sans-serif;\n  font-weight: 700;\n  font-size: 16px;\n  color: #0a0a0a;\n  letter-spacing: 0.02em;\n  padding: 15px 22px;\n  border-radius: 999px;\n  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);\n  background: linear-gradient(180deg, #ffffff 0%, #f1f1f3 55%, #cfcfd4 100%);\n  box-shadow: inset 0 3px 4px rgba(255, 255, 255, 0.95), inset 0 -6px 10px rgba(0, 0, 0, 0.14), 0 8px 0 #6f6f76, 0 18px 26px rgba(0, 0, 0, 0.7);\n  transition: transform 0.12s, box-shadow 0.12s, filter 0.2s;\n  -webkit-tap-highlight-color: transparent;\n}\n.clay:hover { filter: brightness(1.04); }\n.clay:active {\n  transform: translateY(7px);\n  box-shadow: inset 0 3px 4px rgba(255, 255, 255, 0.9), inset 0 -4px 8px rgba(0, 0, 0, 0.14), 0 1px 0 #6f6f76, 0 6px 10px rgba(0, 0, 0, 0.6);\n}\n.clay:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }\n.clay.dark {\n  background: linear-gradient(180deg, #3a3a41, #222227);\n  color: var(--ink);\n  box-shadow: inset 0 3px 4px rgba(255, 255, 255, 0.1), inset 0 -5px 8px rgba(0, 0, 0, 0.45), 0 7px 0 #0b0b0d, 0 16px 22px rgba(0, 0, 0, 0.6);\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n.clay.dark:active { box-shadow: inset 0 3px 4px rgba(255, 255, 255, 0.08), 0 1px 0 #0b0b0d, 0 6px 10px rgba(0, 0, 0, 0.6); }\n.g-logo { width: 18px; height: 18px; margin-right: 10px; }\n\n/* Guest button */\n.guest {\n  position: relative;\n  display: block;\n  width: 100%;\n  margin: 16px 0 0;\n  border: 0;\n  cursor: pointer;\n  white-space: nowrap;\n  font-family: \"Exo 2\", sans-serif;\n  font-weight: 700;\n  font-size: 14px;\n  color: #0a0a0a;\n  letter-spacing: 0.02em;\n  padding: 12px 26px;\n  border-radius: 999px;\n  background: linear-gradient(180deg, #ffffff 0%, #f1f1f3 55%, #cfcfd4 100%);\n  box-shadow: inset 0 3px 4px rgba(255, 255, 255, 0.95), inset 0 -5px 8px rgba(0, 0, 0, 0.14), 0 6px 0 #6f6f76, 0 14px 22px rgba(0, 0, 0, 0.7);\n  transition: transform 0.12s, box-shadow 0.12s, filter 0.2s;\n}\n.guest:hover { filter: brightness(1.04); }\n.guest:active { transform: translateY(5px); box-shadow: inset 0 3px 4px rgba(255, 255, 255, 0.9), 0 1px 0 #6f6f76, 0 5px 8px rgba(0, 0, 0, 0.6); }\n.guest:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }\n.guest[hidden] { display: none; }\n\n.divider { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 12.5px; margin: 20px 0 0; }\n.divider::before,\n.divider::after { content: \"\"; flex: 1; height: 1px; background: var(--card-edge); }\n\n.otp { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 6px; }\n.otp input {\n  text-align: center;\n  font-family: \"Orbitron\", sans-serif;\n  font-size: 19px;\n  font-weight: 700;\n  padding: 13px 0;\n  color: var(--green);\n}\n\n.hint { font-size: 13px; color: var(--muted); margin-top: 14px; text-align: center; }\n\n.profile { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }\n.avatar {\n  width: 64px;\n  height: 64px;\n  border-radius: 50%;\n  display: grid;\n  place-items: center;\n  flex: none;\n  font-family: \"Orbitron\", sans-serif;\n  font-weight: 900;\n  font-size: 19px;\n  color: #0a0a0a;\n  background: radial-gradient(circle at 32% 28%, #ffffff, #c9c9cf 75%);\n  box-shadow: inset 0 3px 4px rgba(255, 255, 255, 0.9), inset 0 -6px 10px rgba(0, 0, 0, 0.2), 0 6px 0 #6f6f76;\n}\n.pname { font-weight: 700; font-size: 17px; }\n.pmail { color: var(--muted); font-size: 13.5px; margin-top: 3px; word-break: break-all; }\n.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; }\n.stat { background: var(--field); border-radius: 16px; padding: 14px; box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6); }\n.stat b { display: block; font-family: \"Orbitron\", sans-serif; font-size: 13px; color: var(--green); margin-bottom: 4px; }\n.stat span { font-size: 12px; color: var(--muted); }\n\n.toast {\n  position: fixed;\n  left: 50%;\n  bottom: 28px;\n  transform: translate(-50%, 30px);\n  opacity: 0;\n  z-index: 5;\n  background: #17171b;\n  border: 1px solid var(--green-dim);\n  color: var(--ink);\n  font-size: 13.5px;\n  padding: 12px 18px;\n  border-radius: 14px;\n  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7);\n  transition: opacity 0.3s, transform 0.3s;\n  pointer-events: none;\n  max-width: 90vw;\n  text-align: center;\n}\n.toast.show { opacity: 1; transform: translate(-50%, 0); }\n\n/* Hero panel: shown beside the card on wide screens only */\n.hero { display: none; }\n.hero svg { width: min(460px, 85%); height: auto; }\n@media (min-width: 900px) {\n  main {\n    position: absolute;\n    inset: 0;\n    margin: auto;\n    width: min(1180px, 94vw);\n    height: min(720px, 88vh);\n    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);\n    gap: 0;\n    padding: 0;\n    place-items: stretch;\n    background: #24242a;\n    border-radius: 28px;\n    overflow: hidden;\n    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.05);\n  }\n  .hero {\n    display: grid;\n    place-items: center;\n    position: relative;\n    order: -1;\n    background: radial-gradient(120% 90% at 30% 0%, #3d3d48 0%, #141418 60%, #0b0b0e 100%);\n  }\n  .space { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }\n  .hero-copy { position: absolute; left: 0; right: 0; bottom: 64px; text-align: center; }\n  .hero-copy p { font-size: 16px; color: #fff; letter-spacing: 0.04em; }\n  .hero-copy h3 {\n    font-family: \"Orbitron\", sans-serif;\n    font-weight: 900;\n    font-size: 24px;\n    letter-spacing: 0.06em;\n    color: #fff;\n    margin-top: 6px;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .card { animation: none; }\n  .view.active { animation: none; }\n}\n";
 // ΔBD Family Web - script (combined in original order)
 
 // --- block 1 ---
@@ -2134,6 +2135,11 @@
     }
     projects.push({ title, desc: projDesc.value.trim(), date: new Date().toLocaleDateString(), tree: null });
     persistProjects();
+    // Creating a project is a transition, not a Back destination. Replace the
+    // current 'New project' modal history snapshot with the newly opened tree,
+    // so Back returns to the saved Projects folder list instead of reopening
+    // the title/description form.
+    window.__abdReplaceNextNav = true;
     closeProjectModal();
     openTree(projects[projects.length - 1]);
   });
@@ -4575,8 +4581,14 @@ const pMarriage = document.getElementById('pMarriage');
     for (const p of list) drawPerson(p, t, PX);
   }
 
+  // Keep the family-tree canvas idle while its screen or browser tab is hidden.
+  // Cap redraws at ~30 FPS on mobile to reduce CPU/GPU load without changing features.
+  let treeLastFrame = 0;
   function treeLoop(t) {
-    if (!treeScreen.classList.contains('hidden')) drawTree(t);
+    if (document.visibilityState === 'visible' && !treeScreen.classList.contains('hidden') && t - treeLastFrame >= 33) {
+      treeLastFrame = t;
+      drawTree(t);
+    }
     requestAnimationFrame(treeLoop);
   }
   requestAnimationFrame(treeLoop);
@@ -5685,7 +5697,7 @@ const pMarriage = document.getElementById('pMarriage');
     };
   }
   function pgResize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.35);
     pgCanvas.width = window.innerWidth * dpr;
     pgCanvas.height = window.innerHeight * dpr;
     pgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -5754,45 +5766,9 @@ const pMarriage = document.getElementById('pMarriage');
     const palette = PG_PALETTES[Math.floor(rnd() * PG_PALETTES.length)];
     const gal = { kind, palette, rot: rnd() * Math.PI * 2, tilt: 0.5 + rnd() * 0.4 };
     const pick = () => palette.pts[Math.floor(rnd() * palette.pts.length)];
-    const arms = [];
-    const addPoint = (x, y, s, b) => arms.push({ x, y, s, b, col: pick(), ph: rnd() * 6.28 });
-    if (kind === 'spiral' || kind === 'barred') {
-      const n = kind === 'barred' ? 2 : 2 + Math.floor(rnd() * 3);
-      const k = 2.5 + rnd() * 2.2;
-      for (let i = 0; i < 1500; i++) {
-        const arm = i % n;
-        const u = Math.pow(rnd(), 0.7);
-        const th = arm * (Math.PI * 2 / n) + k * Math.log(1 + u * 5) + gauss() * 0.16 * (1 - u * 0.5);
-        const r = (kind === 'barred' ? 0.42 : 0) + u * (kind === 'barred' ? 0.55 : 0.95);
-        addPoint(Math.cos(th) * r, Math.sin(th) * r, 0.4 + rnd() * 1.1, 0.3 + rnd() * 0.6 * (1 - u * 0.6));
-      }
-      if (kind === 'barred') {
-        for (let i = 0; i < 220; i++) addPoint((rnd() * 2 - 1) * 0.42, gauss() * 0.05, 0.5 + rnd() * 0.9, 0.5 + rnd() * 0.4);
-      }
-      for (let i = 0; i < 260; i++) {
-        const r = Math.pow(rnd(), 1.8) * 0.28, th = rnd() * Math.PI * 2;
-        addPoint(Math.cos(th) * r, Math.sin(th) * r, 0.6 + rnd() * 1.2, 0.6 + rnd() * 0.4);
-      }
-      for (let i = 0; i < 300; i++) {
-        const r = Math.sqrt(rnd()) * 0.95, th = rnd() * Math.PI * 2;
-        addPoint(Math.cos(th) * r, Math.sin(th) * r, 0.3 + rnd() * 0.6, 0.12 + rnd() * 0.15);
-      }
-    } else if (kind === 'elliptical') {
-      for (let i = 0; i < 900; i++) {
-        const x = gauss() * 0.42, y = gauss() * 0.42;
-        addPoint(x, y, 0.4 + rnd() * 1.1, Math.max(0.12, 0.9 - Math.hypot(x, y) * 1.4));
-      }
-    } else {
-      const clumps = [];
-      for (let q = 0; q < 6; q++) clumps.push({ x: (rnd() - 0.5) * 1.3, y: (rnd() - 0.5) * 1.3 });
-      for (let i = 0; i < 900; i++) {
-        const cl = clumps[i % clumps.length];
-        addPoint(cl.x + gauss() * 0.14, cl.y + gauss() * 0.14, 0.4 + rnd() * 1.0, 0.35 + rnd() * 0.5);
-      }
-    }
     // Background stars that twinkle
     const stars = [];
-    for (let i = 0; i < 380; i++) {
+    for (let i = 0; i < 64; i++) {
       stars.push({ x: rnd() - 0.5, y: rnd() - 0.5, s: 0.4 + rnd() * 1.1, a: 0.25 + rnd() * 0.7, f: 0.0015 + rnd() * 0.004, ph: rnd() * 6.28 });
     }
     // Soft blue nebula haze
@@ -5801,237 +5777,234 @@ const pMarriage = document.getElementById('pMarriage');
     for (let i = 0; i < 6; i++) {
       haze.push({ x: rnd() * 1.2 - 0.6, y: rnd() - 0.5, r: 0.5 + rnd() * 0.6, a: 0.07 + rnd() * 0.07, col: hazeCols[i % 3] });
     }
-    pg = { pr, names, arms, gal, stars, haze, zoom: 1, panX: 0, panY: 0, drag: null, moved: false, hits: [], touches: new Map(), pinch: 0 };
-    document.getElementById('pgTitle').textContent = pr.title;
+    const nameByKey = new Map(names.map((n) => [n.key, n]));
+    // Build relationship links from THIS project's people only. clanPairs is a
+    // Map shared by the home galaxy, so calling Array.map() on it crashes here
+    // and can leave the user on the wrong screen.
+    const projectPairMap = new Map();
+    const projectPeople = (pr.tree && Array.isArray(pr.tree.people)) ? pr.tree.people : [];
+    const projectPeopleById = new Map(projectPeople.map((person) => [person.id, person]));
+    projectPeople.forEach((person) => {
+      (person.links || []).forEach((link) => {
+        const other = projectPeopleById.get(link.id);
+        if (!other || !person.clan || !other.clan) return;
+        const a = String(person.clan).trim().toLowerCase();
+        const b = String(other.clan).trim().toLowerCase();
+        if (!a || !b || a === b) return;
+        const key = a < b ? a + '|' + b : b + '|' + a;
+        if (!projectPairMap.has(key)) projectPairMap.set(key, { a: a < b ? a : b, b: a < b ? b : a });
+      });
+    });
+    const pairLines = Array.from(projectPairMap.values())
+      .map((pair) => ({ a: nameByKey.get(pair.a), b: nameByKey.get(pair.b) }))
+      .filter((pair) => pair.a && pair.b);
+    pg = { pr, names, gal, stars, haze, pairLines, zoom: 1, panX: 0, panY: 0, drag: null, moved: false, hits: [], touches: new Map(), pinch: 0 };
+    document.getElementById('pgTitle').textContent = 'Clan View';
     document.getElementById('pgHint').textContent = names.length
-      ? 'Tap a clan crest to see its members in generation order. Scroll or pinch to zoom.'
+      ? 'Tap a clan card to open its members in generation order.'
       : 'No clans in this project yet.';
     projectScreen.classList.add('hidden');
     pgScreen.classList.remove('hidden');
     pgResize();
+    startPgLoop();
   }
 
-  // Realistic DNA double helix: 3D strands (back dimmer, front brighter), shaded rungs, background helices, drifting particles
-  function drawDnaHelix(c, W, H, t) {
-    const cx = W / 2, cy = H / 2;
-    const rot = t * 0.00012; // slow spin
-    const rad = Math.min(W, H) * 0.17;
-    const pitch = 0.0105;
-    const half = H * 0.7;
-    const N = 140;
-    const drawOne = (ox, oy, scale, alphaMul, blurPx, tilt) => {
-      c.save();
-      c.translate(cx + ox, cy + oy);
-      c.rotate(tilt);
-      c.scale(scale, scale);
-      c.lineCap = 'round';
-      const pts = [];
-      for (let i = 0; i <= N; i++) {
-        const y = -half + (2 * half) * (i / N);
-        const th = y * pitch + rot;
-        pts.push({
-          y,
-          a: { x: rad * Math.cos(th), z: Math.sin(th) },
-          b: { x: rad * Math.cos(th + Math.PI), z: Math.sin(th + Math.PI) },
-        });
-      }
-      // rungs (base pairs): shaded bars with a highlight, drawn behind the strands
-      for (let i = 0; i <= N; i += 8) {
-        const p = pts[i];
-        const depth = (p.a.z + 1) / 2;
-        const al = (0.3 + 0.55 * depth) * alphaMul;
-        const g = c.createLinearGradient(p.a.x, 0, p.b.x, 0);
-        g.addColorStop(0, 'rgba(20,110,210,' + al.toFixed(3) + ')');
-        g.addColorStop(0.5, 'rgba(120,205,255,' + al.toFixed(3) + ')');
-        g.addColorStop(1, 'rgba(20,110,210,' + al.toFixed(3) + ')');
-        c.strokeStyle = g;
-        c.lineWidth = 11;
-        c.beginPath(); c.moveTo(p.a.x, p.y); c.lineTo(p.b.x, p.y); c.stroke();
-        c.strokeStyle = 'rgba(225,246,255,' + (al * 0.5).toFixed(3) + ')';
-        c.lineWidth = 3;
-        c.beginPath(); c.moveTo(p.a.x, p.y - 2); c.lineTo(p.b.x, p.y - 2); c.stroke();
-      }
-      // the two strands as long paths: a dim pass for the whole strand, then a bright pass for the front part
-      const runs = (key, front) => {
-        c.beginPath();
-        let open = false;
-        for (let i = 0; i <= N; i++) {
-          const p = pts[i][key];
-          const ok = front ? p.z >= 0 : true;
-          if (!ok) { open = false; continue; }
-          if (!open) { c.moveTo(p.x, pts[i].y); open = true; } else { c.lineTo(p.x, pts[i].y); }
-        }
-      };
-      ['a', 'b'].forEach((key) => {
-        // dim full strand (back half reads as further away)
-        runs(key, false);
-        c.strokeStyle = 'rgba(8,46,92,' + (0.3 * alphaMul).toFixed(3) + ')';
-        c.lineWidth = 8;
-        c.stroke();
-        c.strokeStyle = 'rgba(40,150,235,' + (0.3 * alphaMul).toFixed(3) + ')';
-        c.lineWidth = 4.5;
-        c.stroke();
-        // bright front part with a dark edge, a blue body and a highlight
-        runs(key, true);
-        c.strokeStyle = 'rgba(4,28,64,' + (0.95 * alphaMul).toFixed(3) + ')';
-        c.lineWidth = 18;
-        c.stroke();
-        c.strokeStyle = 'rgba(30,140,235,' + (0.95 * alphaMul).toFixed(3) + ')';
-        c.lineWidth = 12;
-        c.stroke();
-        c.strokeStyle = 'rgba(120,215,255,' + (0.8 * alphaMul).toFixed(3) + ')';
-        c.lineWidth = 4;
-        c.stroke();
-        c.strokeStyle = 'rgba(235,250,255,' + (0.85 * alphaMul).toFixed(3) + ')';
-        c.lineWidth = 1.6;
-        c.stroke();
-      });
-      // glossy sculpted beads where each rung joins a strand (bigger on the front)
-      for (let i = 0; i <= N; i += 8) {
-        [[pts[i].a, 'a'], [pts[i].b, 'b']].forEach(([p]) => {
-          const front = (p.z + 1) / 2;
-          const r = 8 + 6 * front;
-          const g = c.createRadialGradient(p.x - r * 0.3, pts[i].y - r * 0.3, r * 0.1, p.x, pts[i].y, r);
-          g.addColorStop(0, 'rgba(245,252,255,' + (0.95 * alphaMul).toFixed(3) + ')');
-          g.addColorStop(0.35, 'rgba(90,190,255,' + (0.85 * alphaMul).toFixed(3) + ')');
-          g.addColorStop(1, 'rgba(10,60,130,' + (0.6 * alphaMul).toFixed(3) + ')');
-          c.fillStyle = g;
-          c.beginPath(); c.arc(p.x, pts[i].y, r, 0, Math.PI * 2); c.fill();
-        });
-      }
-      c.restore();
-    };
-    // faint, blurred helices in the background for depth
-    drawOne(-W * 0.34, -H * 0.04, 0.55, 0.2, 2.5, -0.15);
-    drawOne(W * 0.36, H * 0.06, 0.5, 0.16, 2.5, 0.22);
-    // the main helix
-    drawOne(0, 0, 1, 1, 0, -0.32);
-    // drifting light particles
-    const fr = (v) => v - Math.floor(v);
-    for (let k = 0; k < 70; k++) {
-      const x = fr(Math.sin(k * 12.9898) * 43758.5453) * W;
-      const y = fr(fr(Math.sin(k * 78.233) * 9283.113) + t * 0.00002 * (0.4 + fr(k * 0.37))) * H;
-      const r = 0.8 + fr(k * 0.61) * 1.8;
-      const tw = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(t * 0.0015 + k));
-      c.fillStyle = 'rgba(170,225,255,' + (0.35 * tw).toFixed(3) + ')';
-      c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
-    }
-  }
+  // Full-bleed animated DNA helix: vector-rendered every frame (no static image overlay).
+  // Diagonal composition follows the supplied reference and stays light enough for mobile.
+  function drawFullScreenDna(c, W, H, t) {
+    const unit = Math.min(W, H);
+    const length = Math.hypot(W, H) * 1.42;
+    const amp = unit * 0.205;
+    const samples = 112;
+    const turns = 2.65;
+    const phase = t * 0.00105;
+    const pts = [];
+    const axisAngle = -0.48;
 
-  function drawProjectGalaxy(t) {
-    if (!pg || pgScreen.classList.contains('hidden')) return;
-    const W = window.innerWidth, H = window.innerHeight, c = pgCtx;
-    const cx = W / 2 + pg.panX, cy = H / 2 + pg.panY;
-    const R = Math.min(W, H) * 0.42 * pg.zoom;
-    const rot = t * 0.000015;
+    // Deep navy atmosphere with a soft, wide cyan bloom.
+    const haze = c.createRadialGradient(W * 0.52, H * 0.48, unit * 0.04, W * 0.52, H * 0.48, unit * 0.82);
+    haze.addColorStop(0, 'rgba(0,105,185,0.19)');
+    haze.addColorStop(0.48, 'rgba(0,48,105,0.11)');
+    haze.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = haze; c.fillRect(0, 0, W, H);
 
-    // Deep blue-black sky
-    c.globalCompositeOperation = 'source-over';
-    c.fillStyle = '#02040a';
-    c.fillRect(0, 0, W, H);
-
-    c.globalCompositeOperation = 'lighter';
-    // Nebula haze
-    pg.haze.forEach((hz) => {
-      const x = cx + hz.x * R, y = cy + hz.y * R * 0.6, rr = hz.r * R;
-      const g = c.createRadialGradient(x, y, 0, x, y, rr);
-      g.addColorStop(0, 'rgba(' + hz.col + ',' + hz.a + ')');
-      g.addColorStop(1, 'rgba(' + hz.col + ',0)');
-      c.fillStyle = g;
-      c.fillRect(x - rr, y - rr, rr * 2, rr * 2);
-    });
-
-    // Background stars, twinkling
-    pg.stars.forEach((st) => {
-      const tw = 0.55 + 0.45 * Math.sin(t * st.f + st.ph);
-      c.fillStyle = '#cfeaff';
-      c.globalAlpha = st.a * tw;
-      c.beginPath();
-      c.arc((st.x + 0.5) * W, (st.y + 0.5) * H, st.s, 0, Math.PI * 2);
-      c.fill();
-    });
-
-    // DNA double helix (replaces the spiral arms)
-    drawDnaHelix(c, W, H, t);
-
-    // Bright blue-white core
-    const core = c.createRadialGradient(cx, cy, 0, cx, cy, R * 0.45);
-    core.addColorStop(0, pg.gal.palette.core);
-    core.addColorStop(0.3, 'rgba(90,200,255,0.3)');
-    core.addColorStop(1, 'rgba(0,0,0,0)');
-    c.globalAlpha = 1;
-    c.fillStyle = core;
-    c.beginPath(); c.arc(cx, cy, R * 0.45, 0, Math.PI * 2); c.fill();
-    c.globalCompositeOperation = 'source-over';
-
-    // Clan positions on the screen
-    pg.names.forEach((n) => {
-      const a = n.angle + rot;
-      n.x = cx + Math.cos(a) * n.r * R;
-      n.y = cy + Math.sin(a) * n.r * R * 0.6;
-    });
-
-    // Neon threads: from the centre to each clan, and between related clans
     c.save();
-    c.shadowColor = '#4fd2ff';
-    c.shadowBlur = 10;
-    c.strokeStyle = 'rgba(120,220,255,0.55)';
-    c.lineWidth = 1.2;
-    c.beginPath();
-    pg.names.forEach((n) => { c.moveTo(cx, cy); c.lineTo(n.x, n.y); });
-    c.stroke();
-    c.beginPath();
-    clanPairs.forEach((pair) => {
-      const A = pg.names.find((n) => n.key === pair.a), B = pg.names.find((n) => n.key === pair.b);
-      if (!A || !B) return;
-      c.moveTo(A.x, A.y);
-      c.lineTo(B.x, B.y);
-    });
-    c.stroke();
+    c.translate(W * 0.5, H * 0.5);
+    c.rotate(axisAngle);
+
+    for (let i = 0; i <= samples; i++) {
+      const u = i / samples;
+      const x = -length * 0.5 + u * length;
+      const a = u * Math.PI * 2 * turns + phase;
+      const depth = Math.cos(a);
+      const wave = Math.sin(a) * amp;
+      const perspective = 0.88 + (depth + 1) * 0.09;
+      pts.push({
+        a: { x, y: wave * perspective, z: depth },
+        b: { x, y: -wave * perspective, z: -depth },
+        depth
+      });
+    }
+
+    // Fine, distant duplicate strands create cinematic depth without a bitmap.
+    c.save(); c.globalAlpha = 0.12; c.filter = 'blur(9px)';
+    for (const key of ['a', 'b']) {
+      c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[key].x, p[key].y) : c.moveTo(p[key].x, p[key].y));
+      c.strokeStyle = '#168dff'; c.lineWidth = 22; c.stroke();
+    }
     c.restore();
 
-    // Clan crests with a neon halo
-    pg.hits = [];
-    const k = Math.min(1.3, Math.max(0.8, pg.zoom));
-    pg.names.forEach((n, i) => {
-      const x = n.x, y = n.y;
-      const pulse = 0.5 + 0.5 * Math.sin(t * 0.002 + i);
-      c.save();
-      c.shadowColor = '#7fe0ff';
-      c.shadowBlur = 16 + pulse * 8;
-      c.strokeStyle = '#7fe0ff';
-      c.lineWidth = 1.5;
-      c.globalAlpha = 0.35 + pulse * 0.25;
-      c.beginPath(); c.arc(x, y, 22 * k, 0, Math.PI * 2); c.stroke();
+    // Main DNA backbones with a luminous outer bloom and crisp inner filament.
+    for (const [key, color, highlight] of [
+      ['a', '#087bc9', '#69dcff'],
+      ['b', '#087fbd', '#39cfff']
+    ]) {
+      c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[key].x, p[key].y) : c.moveTo(p[key].x, p[key].y));
+      c.strokeStyle = color; c.lineWidth = Math.max(7, unit * 0.018); c.lineCap = 'round'; c.lineJoin = 'round';
+      c.shadowColor = highlight; c.shadowBlur = 22; c.globalAlpha = 0.9; c.stroke();
+      c.shadowBlur = 0; c.globalAlpha = 0.92; c.strokeStyle = highlight; c.lineWidth = Math.max(1.8, unit * 0.004); c.stroke();
       c.globalAlpha = 1;
-      c.fillStyle = '#000';
-      c.beginPath(); c.arc(x, y, 14 * k, 0, Math.PI * 2); c.fill();
-      c.lineWidth = 2.5;
-      c.strokeStyle = n.color;
-      c.stroke();
-      c.restore();
-      c.fillStyle = n.color;
-      c.font = '700 ' + Math.round(13 * k) + 'px "Sora", system-ui, sans-serif';
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      c.fillText((n.name || '?').charAt(0).toUpperCase(), x, y + 1);
-      c.fillStyle = '#e6f7ff';
-      c.font = '600 ' + Math.round(12 * k) + 'px "Sora", system-ui, sans-serif';
-      c.textBaseline = 'top';
-      c.fillText(n.name + ' clan', x, y + 26 * k);
-      c.fillStyle = '#8fb8d0';
-      c.font = Math.round(11 * k) + 'px "Sora", system-ui, sans-serif';
-      c.fillText(n.count + (n.count === 1 ? ' member' : ' members'), x, y + 42 * k);
-      pg.hits.push({ name: n.name, x, y });
-    });
-    c.globalAlpha = 1;
+    }
+
+    // Molecular rungs: curved, bright connectors with depth-dependent intensity.
+    for (let i = 2; i < samples; i += 4) {
+      const p = pts[i], front = (p.depth + 1) * 0.5;
+      const alpha = 0.22 + front * 0.7;
+      c.beginPath();
+      c.moveTo(p.a.x, p.a.y);
+      c.quadraticCurveTo(p.a.x + 4, (p.a.y + p.b.y) * 0.5, p.b.x, p.b.y);
+      c.strokeStyle = `rgba(110,220,255,${alpha.toFixed(3)})`;
+      c.lineWidth = 1.1 + front * 2.1;
+      c.shadowColor = '#39caff'; c.shadowBlur = 5 + front * 10; c.stroke(); c.shadowBlur = 0;
+      if (i % 8 === 2) {
+        for (const q of [p.a, p.b]) {
+          c.beginPath(); c.arc(q.x, q.y, 1.4 + front * 2.1, 0, Math.PI * 2);
+          c.fillStyle = `rgba(190,245,255,${(0.42 + front * 0.55).toFixed(2)})`; c.fill();
+        }
+      }
+    }
+
+    // Tiny moving light particles travel along the helix, reinforcing motion.
+    c.fillStyle = '#d9f8ff'; c.shadowColor = '#21bfff'; c.shadowBlur = 12;
+    for (let i = 0; i < 20; i++) {
+      const u = ((i / 20) + t * 0.000035) % 1;
+      const index = Math.min(samples, Math.floor(u * samples));
+      const p = pts[index];
+      const q = i % 2 ? p.a : p.b;
+      c.beginPath(); c.arc(q.x, q.y, 1.1 + (i % 3) * 0.45, 0, Math.PI * 2); c.fill();
+    }
+    c.restore();
+    c.globalAlpha = 1; c.shadowBlur = 0; c.filter = 'none';
   }
 
+    function drawProjectGalaxy(t) {
+    if (!pg || pgScreen.classList.contains('hidden')) return;
+    const W = window.innerWidth, H = window.innerHeight, c = pgCtx;
+    const zoom = pg.zoom || 1;
+    const panX = pg.panX || 0, panY = pg.panY || 0;
+    const cx = W * 0.5 + panX, cy = H * 0.5 + panY;
+    const top = Math.max(145, H * 0.17), bottom = Math.min(H - 150, H * 0.86);
+    const available = Math.max(120, bottom - top);
+    const mid = W * 0.5 + panX;
+    const amp = Math.min(34, W * 0.075) * zoom;
+    const phase = t * 0.00072;
+
+    // Dark, elegant Clan View: no galaxy, nebula, stars or rotating crests.
+    c.globalCompositeOperation = 'source-over';
+    c.fillStyle = '#05070d';
+    c.fillRect(0, 0, W, H);
+    const bg = c.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, 'rgba(9,18,34,0.72)');
+    bg.addColorStop(0.52, 'rgba(5,9,18,0.18)');
+    bg.addColorStop(1, 'rgba(14,8,25,0.66)');
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+
+    // Two long, near-straight DNA backbones with a restrained braided movement.
+    const pointsA = [], pointsB = [];
+    const steps = 100;
+    for (let i = 0; i <= steps; i++) {
+      const y = -30 + (H + 60) * i / steps;
+      const a = (y / H) * Math.PI * 5.2 + phase;
+      const sway = Math.sin(a) * amp;
+      pointsA.push({ x: mid - 29 * zoom + sway, y, z: Math.cos(a) });
+      pointsB.push({ x: mid + 29 * zoom - sway, y, z: -Math.cos(a) });
+    }
+    function strand(points, outer, inner, width) {
+      c.beginPath(); points.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));
+      c.strokeStyle = outer; c.lineWidth = width; c.lineCap = 'round';
+      c.shadowColor = inner; c.shadowBlur = 14; c.stroke();
+      c.shadowBlur = 0; c.strokeStyle = inner; c.lineWidth = Math.max(1.3,width*0.24); c.stroke();
+    }
+    c.save();
+    strand(pointsA, 'rgba(34,79,112,0.72)', 'rgba(76,139,173,0.75)', Math.max(5, 8*zoom));
+    strand(pointsB, 'rgba(63,49,94,0.78)', 'rgba(126,91,153,0.72)', Math.max(5, 8*zoom));
+
+    // Moving, muted molecular rungs; alternating slate-blue and plum.
+    for (let i = 3; i < steps; i += 5) {
+      const a = pointsA[i], b = pointsB[i];
+      const front = (Math.cos((i/steps)*Math.PI*5.2+phase)+1)*0.5;
+      c.beginPath(); c.moveTo(a.x,a.y); c.lineTo(b.x,b.y);
+      c.strokeStyle = i%2 ? `rgba(91,137,164,${0.22+front*0.30})` : `rgba(128,91,151,${0.20+front*0.28})`;
+      c.lineWidth = Math.max(2, 3.2*zoom); c.shadowColor = i%2 ? '#426f8d' : '#72517f';
+      c.shadowBlur = 5; c.stroke(); c.shadowBlur = 0;
+    }
+    c.restore();
+
+    // Clan cards sit on alternating sides of the DNA. They are stable targets,
+    // not orbiting galaxy nodes, and remain easy to tap on phones.
+    pg.hits = [];
+    const count = pg.names.length;
+    const cardW = Math.min(W * 0.43, 196);
+    const cardH = 58;
+    pg.names.forEach((n, i) => {
+      const y = top + available * ((i + 0.5) / Math.max(1, count));
+      const left = i % 2 === 0;
+      const x = left ? Math.max(cardW/2 + 8, W*0.25) + panX : Math.min(W-cardW/2-8, W*0.75) + panX;
+      n.x = x; n.y = y + panY;
+      const bx = x-cardW/2, by = n.y-cardH/2;
+      const accent = i%4===0 ? '#527f9b' : i%4===1 ? '#78608e' : i%4===2 ? '#527f7b' : '#8a7150';
+      c.save();
+      c.fillStyle = 'rgba(11,16,27,0.94)';
+      c.strokeStyle = accent; c.lineWidth = 1.15;
+      c.shadowColor = accent; c.shadowBlur = 9;
+      c.beginPath(); c.roundRect(bx,by,cardW,cardH,13); c.fill(); c.stroke();
+      c.shadowBlur = 0;
+      c.fillStyle = accent; c.beginPath(); c.arc(bx+19,n.y,11,0,Math.PI*2); c.fill();
+      c.fillStyle = '#eef3f8'; c.font = '700 11px system-ui, sans-serif';
+      c.textAlign='center'; c.textBaseline='middle'; c.fillText((n.name||'?').charAt(0).toUpperCase(),bx+19,n.y+0.5);
+      c.textAlign='left'; c.fillStyle='#e3eaf2';
+      c.font='600 12px "Sora", system-ui, sans-serif';
+      let label=String(n.name||'')+' clan';
+      while (c.measureText(label).width > cardW-48 && label.length>8) label=label.slice(0,-2)+'…';
+      c.fillText(label,bx+37,n.y-6);
+      c.fillStyle='#8495a8'; c.font='11px "Sora", system-ui, sans-serif';
+      c.fillText(n.count+' '+(n.count===1?'member':'members'),bx+37,n.y+12);
+      c.restore();
+      pg.hits.push({ name:n.name, x:bx, y:by, w:cardW, h:cardH });
+    });
+    c.globalAlpha=1; c.shadowBlur=0; c.globalCompositeOperation='source-over';
+  }
+
+  // Render only while Clan View is open. Cap redraws at ~20 FPS for smooth mobile performance.
+  let pgLastFrame = 0;
+  let pgLoopRunning = false;
   function pgLoop(t) {
-    drawProjectGalaxy(t);
+    if (document.visibilityState !== 'visible' || pgScreen.classList.contains('hidden') || !pg) {
+      pgLoopRunning = false;
+      return;
+    }
+    if (t - pgLastFrame >= 50) {
+      pgLastFrame = t;
+      drawProjectGalaxy(t);
+    }
     requestAnimationFrame(pgLoop);
   }
-  requestAnimationFrame(pgLoop);
+  function startPgLoop() {
+    if (pgLoopRunning || document.visibilityState !== 'visible' || pgScreen.classList.contains('hidden') || !pg) return;
+    pgLoopRunning = true;
+    requestAnimationFrame(pgLoop);
+  }
+  document.addEventListener('visibilitychange', startPgLoop);
 
   pgCanvas.addEventListener('wheel', (e) => {
     if (!pg) return;
@@ -6085,12 +6058,11 @@ const pMarriage = document.getElementById('pMarriage');
     if (pg.touches.size < 2) pg.pinch = 0;
     if (pg.touches.size === 0) pg.drag = null;
     if (!wasTap) return;
-    let best = null, bestD = 52;   // generous tap area around each crest, so one tap is enough
-    pg.hits.forEach((h) => {
-      const d = Math.hypot(h.x - e.clientX, h.y - e.clientY);
-      if (d < bestD) { bestD = d; best = h; }
-    });
-    if (best) openProjectClanMembers(pg.pr, best.name);
+    // Exact, generous card hit boxes make clan taps reliable on touch screens.
+    const best = pg.hits.find((h) => e.clientX >= h.x - 12 && e.clientX <= h.x + h.w + 12 && e.clientY >= h.y - 12 && e.clientY <= h.y + h.h + 12) || null;
+    if (best) {
+      openProjectClanMembers(pg.pr, best.name);
+    }
   }
   window.addEventListener('pointerup', pgEndPointer);
   window.addEventListener('pointercancel', pgEndPointer);
@@ -6335,9 +6307,13 @@ const pMarriage = document.getElementById('pMarriage');
   const profilePage = document.getElementById('profilePage');
   const profileScrim = document.getElementById('profileScrim');
   function setProfileOpen(open) {
-    profilePage.classList.toggle('open', open);
-    profileScrim.classList.toggle('open', open);
+    // Keep the drawer closed unless the user explicitly taps the Profile button.
+    profilePage.classList.toggle('open', !!open);
+    profileScrim.classList.toggle('open', !!open);
+    profilePage.setAttribute('aria-hidden', open ? 'false' : 'true');
   }
+  // Normalize the initial state so restored browser state cannot leave a drawer open.
+  setProfileOpen(false);
   document.getElementById('profileBtn').addEventListener('click', () => { updateProfileCounts(); setProfileOpen(true); });
   profileScrim.addEventListener('click', () => setProfileOpen(false));
   document.getElementById('profileHelp').addEventListener('click', () => { setProfileOpen(false); openHelp(); returnToProfileWhenClosed(helpModal); });
@@ -6447,18 +6423,64 @@ const pMarriage = document.getElementById('pMarriage');
     document.getElementById('profileProjectCount').textContent = projects.length;
     document.getElementById('profileClanCount').textContent = clanRegistry.length;
   }
-  // Projects row opens the projects page
+  // Projects row opens the actual Projects folder directly (never the sign-in screen).
   document.getElementById('profileProjectsRow').addEventListener('click', () => {
     setProfileOpen(false);
+    document.getElementById('authHost')?.classList.add('hidden');
+    profileClansScreen.classList.add('hidden');
     treeScreen.classList.add('hidden');
     homeScreen.classList.add('hidden');
     projectScreen.classList.remove('hidden');
+    projectScreen.scrollTop = 0;
     renderProjects();
   });
-  // Clans row opens the clan view: crests with details on tap
+
+  // Clans row opens a dedicated list of the clans and their members.
+  const profileClansScreen = document.getElementById('profileClansScreen');
+  const profileClansItems = document.getElementById('profileClansItems');
+  function renderProfileClans() {
+    rebuildClanRegistry();
+    profileClansItems.textContent = '';
+    if (!clanRegistry.length) {
+      const empty = document.createElement('p');
+      empty.className = 'search-empty';
+      empty.textContent = 'No clans yet. Add people to a clan in a project to see them here.';
+      profileClansItems.append(empty);
+      return;
+    }
+    clanRegistry.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(clan => {
+      const card = document.createElement('section');
+      card.style.cssText = 'margin:0 0 14px;padding:16px;border:1px solid rgba(60,255,122,.2);border-radius:16px;background:#090b0a;';
+      const heading = document.createElement('div');
+      heading.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;';
+      const name = document.createElement('h2');
+      name.style.cssText = 'margin:0;font-size:1rem;color:#fff;';
+      name.textContent = clan.name + ' clan';
+      const count = document.createElement('span');
+      count.style.cssText = 'flex:none;color:var(--green);font-size:.82rem;font-weight:700;';
+      count.textContent = clan.members.length + (clan.members.length === 1 ? ' member' : ' members');
+      heading.append(name, count);
+      const members = document.createElement('div');
+      members.style.cssText = 'display:grid;gap:7px;';
+      clan.members.slice().sort((a, b) => personName(a.person).localeCompare(personName(b.person))).forEach(member => {
+        const row = document.createElement('div');
+        row.style.cssText = 'padding:9px 11px;border-radius:10px;background:#141715;color:#e8eee9;font-size:.9rem;';
+        row.textContent = personName(member.person) + (member.pr && member.pr.title ? ' · ' + member.pr.title : '');
+        members.append(row);
+      });
+      card.append(heading, members);
+      profileClansItems.append(card);
+    });
+  }
   document.getElementById('profileClansRow').addEventListener('click', () => {
     setProfileOpen(false);
-    document.getElementById('clanViewBtn').click();
+    document.getElementById('authHost')?.classList.add('hidden');
+    homeScreen.classList.add('hidden');
+    projectScreen.classList.add('hidden');
+    treeScreen.classList.add('hidden');
+    profileClansScreen.classList.remove('hidden');
+    profileClansScreen.scrollTop = 0;
+    renderProfileClans();
   });
   // Log out is shown only when a Google account is linked (guest mode hides it)
   let googleAccount = null;
@@ -6470,7 +6492,6 @@ const pMarriage = document.getElementById('pMarriage');
     googleAccount = null;
     renderAccount();
     setProfileOpen(false);
-    setProfileOpen(true);
   });
   renderAccount();
   document.getElementById('profileSettings').addEventListener('click', () => {
@@ -6609,7 +6630,7 @@ const pMarriage = document.getElementById('pMarriage');
     } catch (err) {}
   }
   ['fsHome', 'fsTree', 'fsPg'].forEach((id) => document.getElementById(id).addEventListener('click', () => { if (inFocus()) exitFocus(); else enterFocus(); }));
-  const onFsChange = () => { if (!document.fullscreenElement && !document.webkitFullscreenElement && inFocus()) exitFocus(); };
+  const onFsChange = () => { if (!document.fullscreenElement && !document.webkitFullscreenElement && inFocus()) { window.__abdReplaceNextNav = true; exitFocus(); } };
   document.addEventListener('fullscreenchange', onFsChange);
   document.addEventListener('webkitfullscreenchange', onFsChange);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') exitFocus(); });
@@ -6651,7 +6672,23 @@ const pMarriage = document.getElementById('pMarriage');
       s: () => SV(hi(194, 10, '<circle cx="204" cy="20" r="6" fill="none" stroke="#3cff7a" stroke-width="1.3"/><path d="M198 20h12" stroke="#3cff7a" stroke-width="1.2"/>') + ht(204, 20) + hb(70, 44, 180, 'English', true) + hb(70, 70, 180, 'தமிழ்') + hb(70, 96, 180, 'മലയാളം') + hb(70, 122, 180, 'العربية') + hx(160, 168, 'Pick a language from the list')) },
     { t: 'Save, share and keep a copy', d: 'In a project\u2019s ⋮ menu use Save to mark it saved, or Share to get a read-only link that anyone can open. Press the gear icon on the projects page to export everything as CSV or JSON, or to import a file again.',
       s: () => SV('<rect x="170" y="20" width="120" height="108" rx="12" fill="#0b0b0b" stroke="#444"/>' + hx(230, 40, 'Rename', 9, '#eee') + hx(230, 58, 'Save', 9, '#eee') + hx(230, 76, 'Share', 9, '#3cff7a') + hx(230, 94, 'Settings', 9, '#eee') + hx(230, 112, 'Delete', 9, '#ff7a7a') + ht(230, 72) + '<rect x="20" y="40" width="130" height="70" rx="14" fill="#101010" stroke="#333"/>' + hx(85, 70, 'My family', 11, '#fff') + hx(85, 90, '⋮ Project options', 8) + hx(160, 160, 'Export and import: gear icon on the Projects page')) },
-    { t: 'Try it yourself', d: 'This small model works like the real thing. Drag the people, tap one to select it, add a person to connect to it, then try Undo and Redo.', live: true }
+    { t: 'Try it yourself', d: 'This small model works like the real thing. Drag the people, tap one to select it, add a person to connect to it, then try Undo and Redo.', live: true },
+    { t: 'Search for a clan or family', d: 'Use the search box on the home page to find a clan or family by typing its name. Choose a matching result to open it. Clear the search text to return to the full view.',
+      s: () => SV(brand + '<rect x="18" y="55" width="284" height="30" rx="10" fill="#171717" stroke="#555"/><circle cx="34" cy="70" r="6" fill="none" stroke="#eee"/><path d="m39 75 5 5" stroke="#eee"/><text x="55" y="74" font-size="9" fill="#ddd">Search clan or family</text>' + '<rect x="18" y="94" width="284" height="30" rx="9" fill="#101010" stroke="#333"/><text x="30" y="113" font-size="9" fill="#eee">Matching clan or family</text>' + ht(160, 109) + hx(160, 154, 'Tap a result to open it')) },
+    { t: 'Project options', d: 'On the Projects page, open a project card menu (⋮). The available actions let you rename, save, share, open project settings or delete that project. Check the project name before deleting.',
+      s: () => SV('<rect x="25" y="35" width="160" height="112" rx="14" fill="#101010" stroke="#444"/><text x="42" y="68" font-size="12" fill="#eee">My family</text><text x="160" y="52" font-size="18" fill="#eee">⋮</text><rect x="190" y="40" width="112" height="112" rx="10" fill="#111" stroke="#555"/>' + ['Rename','Save','Share','Settings','Delete'].map((x,i)=>'<text x="204" y="58" font-size="9" fill="'+(i===4?'#ff8888':'#eee')+'">'+x+'</text>').join('') + ht(160, 52)) },
+    { t: 'Edit or remove a person', d: 'Tap a person in the family web to open their information card. Use Modify to update their details, or Delete to remove them after checking the confirmation. Close the card to return to the web.',
+      s: () => SV(hn(160, 55, 'Me', 1, 20) + '<rect x="45" y="90" width="230" height="70" rx="12" fill="#101010" stroke="#555"/>' + hb(55, 125, 55, 'Modify', true) + hb(116, 125, 48, 'Delete') + hb(170, 125, 48, 'Close') + hx(160, 108, 'Person information card', 9, '#eee') + ht(82, 135)) },
+    { t: 'View-only mode', d: 'Use the eye icon in the family web toolbar to switch to view-only mode. This is useful when you want to browse the family web without accidentally changing it. Tap the eye icon again to return to editing.',
+      s: () => SV(hi(200, 18, '<path d="M1 10s4-7 11-7 11 7 11 7-4 7-11 7S1 10 1 10z" fill="none" stroke="#eee" stroke-width="1.3"/><circle cx="12" cy="10" r="3" fill="none" stroke="#eee"/>') + ht(210, 28) + hn(110, 95, 'Dad') + hn(210, 95, 'Me', 1) + hl(110, 95, 210, 95) + hx(160, 150, 'Browse without editing')) },
+    { t: 'News and details', d: 'Press the newspaper icon on the family web page to open News and details. Use the available sections there to read the information shown by this website, then close or go back to the family web.',
+      s: () => SV(hi(145, 18, '<path d="M4 4h13v14H6a2 2 0 0 1-2-2zM8 8h6M8 11h6M8 14h4" fill="none" stroke="#eee" stroke-width="1.3"/>') + ht(155, 28) + '<rect x="50" y="55" width="220" height="90" rx="12" fill="#101010" stroke="#444"/><text x="68" y="80" font-size="11" fill="#eee">News and details</text><text x="68" y="101" font-size="8" fill="#aaa">Read the available information</text>') },
+    { t: 'History and settings', d: 'Open History to review the history entries available in the website. Open Settings to view the available preferences and project data tools. Use the Back button to return to the previous page.',
+      s: () => SV('<rect x="35" y="35" width="112" height="105" rx="12" fill="#101010" stroke="#444"/><rect x="173" y="35" width="112" height="105" rx="12" fill="#101010" stroke="#444"/><text x="91" y="65" font-size="11" fill="#eee" text-anchor="middle">History</text><path d="M63 85h55M63 98h42M63 111h50" stroke="#888"/><text x="229" y="65" font-size="11" fill="#eee" text-anchor="middle">Settings</text><circle cx="229" cy="99" r="17" fill="none" stroke="#888" stroke-width="2"/><circle cx="229" cy="99" r="6" fill="#888"/>') },
+    { t: 'Profile, language and sharing', d: 'Open Profile from the home page to see your profile options. From there, use the available buttons for Projects, Clans, Help, About us, Language, Share project and Settings. Sharing provides the project link options shown in the app.',
+      s: () => SV('<circle cx="160" cy="43" r="18" fill="#151515" stroke="#aaa"/><path d="M125 91c5-22 65-22 70 0" fill="none" stroke="#aaa" stroke-width="3"/><rect x="65" y="108" width="190" height="22" rx="8" fill="#222"/><text x="160" y="123" font-size="9" fill="#eee" text-anchor="middle">Projects · Clans · Help · About</text><rect x="65" y="137" width="190" height="22" rx="8" fill="#222"/><text x="160" y="152" font-size="9" fill="#eee" text-anchor="middle">Language · Share · Settings</text>') },
+    { t: 'Full screen and return', d: 'Use the full-screen corner icon to give the family web more space. Press the same icon again, or Esc on a keyboard, to restore the controls. Use the Back button or your device Back gesture to return to the previous page.',
+      s: () => SV('<rect x="100" y="40" width="120" height="90" rx="10" fill="#101010" stroke="#555"/><path d="M112 58v-9h9M208 58v-9h-9M112 112v9h9M208 112v9h-9" stroke="#eee" stroke-width="2" fill="none"/><text x="160" y="91" font-size="10" fill="#eee" text-anchor="middle">Family web</text>' + hx(160, 155, 'Toggle full screen to restore tools')) }
   ];
   let hpI = 0;
   const hpDots = document.getElementById('hpDots');
@@ -6734,17 +6771,8 @@ const pMarriage = document.getElementById('pMarriage');
     if (Math.abs(dx) > 50) hpGo(hpI + (dx < 0 ? 1 : -1));
   });
 
-  /* ----- Tree page -> galaxy clan view ----- */
-  document.getElementById('clanViewBtn').addEventListener('click', () => {
-    exitFocus();
-    closePersonModal();
-    personCard.classList.remove('show');
-    rebuildClanRegistry();
-    treeScreen.classList.add('hidden');
-    projectScreen.classList.add('hidden');
-    homeScreen.classList.remove('hidden');
-    if (window.__homeBg) window.__homeBg.focusClanView();
-  });
+  /* Legacy home-galaxy Clan View click handler removed. The tree's treeClanBtn
+     * now exclusively opens this project's own pgScreen via openProjectGalaxy(). */
 
   openSharedFromHash();
 })();
@@ -6868,12 +6896,8 @@ const pMarriage = document.getElementById('pMarriage');
     const cv = document.getElementById('globe');
     const g = cv.getContext('2d');
     const TAU = Math.PI * 2;
-    if (/^#(shared-|s=)/.test(location.hash)) { intro.classList.add('hidden'); return; }
+    // Always show the spinning globe on every visit. Enter opens the home page directly.
     const homeScreen = document.getElementById('homeScreen');
-    let seenBefore = false;
-    try { seenBefore = localStorage.getItem('bdFamilyVisited') === '1'; } catch (e) {}
-    const firstVisit = !seenBefore;
-    if (firstVisit) { try { localStorage.setItem('bdFamilyVisited', '1'); } catch (e) {} }
 
     let W = 0, H = 0, R = 100, cx = 0, cy = 0;
     function resize() {
@@ -6994,17 +7018,8 @@ const pMarriage = document.getElementById('pMarriage');
     resize();
     window.addEventListener('resize', resize);
     requestAnimationFrame(frame);
-    if (firstVisit) {
-      // First visit: the globe turns for a few seconds, then the sign-in page appears
-      setTimeout(() => {
-        if (intro.classList.contains('hidden')) return; // already moved on (e.g. guest)
-        running = false;
-        intro.classList.add('hidden');
-        document.getElementById('authHost').classList.remove('hidden');
-      }, 3500);
-    } else {
-      setTimeout(() => content.classList.add('show'), 1000);
-    }
+    // No automatic redirect to sign-in or home. Wait for the user's Enter action.
+    setTimeout(() => content.classList.add('show'), 1000);
     document.getElementById('enterBtn').addEventListener('click', enter);
   })();
 
@@ -7014,7 +7029,7 @@ const authHost = document.getElementById('authHost');
 const root = authHost.attachShadow({ mode: 'open' });
 root.appendChild(document.getElementById('authTpl').content.cloneNode(true));
 // Sign-in styles: style.css cannot reach the shadow root, so auth.css is attached here
-root.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: 'auth.css' }));
+root.appendChild(Object.assign(document.createElement('style'), { textContent: AUTH_CSS }));
 
 /* ---------- Background: rotating 3D sphere of points and threads ---------- */
 (() => {
@@ -7637,6 +7652,7 @@ $('#openHomeBtn').addEventListener('click', () => {
     { open: () => isOpen('settingsScreen'), back: 'settingsBackBtn' },
     { open: () => isOpen('sharedScreen'),   back: 'sharedBackBtn' },
     { open: () => isOpen('treeScreen'),     back: 'treeBackBtn' },
+    { open: () => isOpen('profileClansScreen'), back: 'profileClansBack' },
     { open: () => isOpen('projectScreen'),  back: 'backBtn' },
     { open: () => isOpen('historyScreen'), back: 'historyBackBtn' }
   ];
@@ -7858,3 +7874,205 @@ $('#openHomeBtn').addEventListener('click', () => {
   card.addEventListener('touchend', finish);
   card.addEventListener('touchcancel', finish);
 })();
+
+
+(function () {
+  var btn = document.getElementById("toolsToggleBtn");
+  var screen = document.getElementById("treeScreen");
+  if (!btn || !screen) return;
+  btn.addEventListener("click", function () {
+    var slide = screen.querySelector(".tools-slide");
+    var add = document.getElementById("addPersonBtn");
+    if (slide && add) {
+      slide.style.setProperty("--slide-w", (slide.offsetWidth + 6) + "px");
+      slide.style.setProperty("--slide-x", (-(add.offsetWidth + 6)) + "px");
+    }
+    var hidden = screen.classList.toggle("tools-hidden");
+    btn.setAttribute("aria-expanded", String(!hidden));
+    var label = hidden ? "Show tools" : "Hide tools";
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
+    btn.classList.toggle("is-collapsed", hidden);
+  });
+})();
+
+/* ABD Family Web: native browser Back / Android edge-swipe navigation.
+   Keep an in-app history entry whenever a full page or modal changes visibility.
+   Restoring a history snapshot changes only visibility classes; live project data
+   and in-memory page state are left untouched. */
+(function abdBrowserBackNavigation() {
+  if (window.__abdBrowserBackInstalled) return;
+  window.__abdBrowserBackInstalled = true;
+
+  // Only real, full-screen destinations belong in browser Back history.
+  // Dialogs, confirmation sheets, person cards and profile overlays are transient
+  // UI: opening/cancelling them must never create a Back destination.
+  const ids = [
+    'introScreen', 'homeScreen', 'projectScreen', 'treeScreen', 'pgScreen',
+    'historyScreen', 'settingsScreen', 'aboutScreen', 'shareScreen', 'sharedScreen',
+    // Full-screen destinations opened by the Tree page's four navigation icons.
+    'newsModal', 'relationModal', 'treeHelpModal', 'familyViewModal',
+    // Profile's dedicated Clans list page.
+    'profileClansScreen',
+    // These are intentional navigable destinations when opened from Home/Profile.
+    // Other dialogs/popups remain transient and are deliberately excluded.
+    'helpModal', 'profilePage', 'profileScrim', 'profileSharePage', 'langModal'
+  ];
+  const nodes = ids.map(id => document.getElementById(id)).filter(Boolean);
+  const visibilityClasses = ['hidden', 'open', 'show', 'active'];
+  const read = () => [
+    ...nodes.map(el => [el.id, visibilityClasses.filter(c => el.classList.contains(c))]),
+    ['__body', document.body.classList.contains('focus-mode') ? ['focus-mode'] : []]
+  ];
+  const key = snap => JSON.stringify(snap);
+  let applying = false;
+  let last = read();
+  let firstChange = true;
+  let timer = 0;
+
+  const writeEntry = (replace) => {
+    const snap = read();
+    if (key(snap) === key(last) && !replace) return;
+    const state = { ...(history.state || {}), __abdNav: snap, __abdNavEntry: true };
+    if (replace) history.replaceState(state, '', location.href);
+    else history.pushState(state, '', location.href);
+    last = snap;
+  };
+
+  // The globe/entry screen is the launch gate, not a page users should return to.
+  history.replaceState({ ...(history.state || {}), __abdNav: last, __abdNavEntry: true }, '', location.href);
+
+  const observer = new MutationObserver(() => {
+    if (applying) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      const now = read();
+      if (key(now) === key(last) && !window.__abdReplaceNextNav) return;
+      if (window.__abdReplaceNextNav) {
+        // Some UI transitions (notably Create project -> Tree) must not leave
+        // an intermediate form/modal as a Back destination.
+        window.__abdReplaceNextNav = false;
+        firstChange = false;
+        writeEntry(true);
+      } else if (firstChange) {
+        // First change is the user entering from the globe; make Home the base.
+        firstChange = false;
+        writeEntry(true);
+      } else {
+        writeEntry(false);
+      }
+    }, 45);
+  });
+  nodes.forEach(el => observer.observe(el, { attributes: true, attributeFilter: ['class'] }));
+  // Full-screen/focus mode is a navigable state too: Back restores the exact
+  // Home or Tree page that launched it, instead of leaving the app.
+  observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
+  // Route the site's visible Back controls through the same browser history,
+  // so button navigation and Android edge-swipe always behave identically.
+  const backButtonIds = [
+    'backBtn', 'treeBackBtn', 'pgBackBtn', 'historyBackBtn', 'settingsBackBtn',
+    'aboutBackBtn', 'shareBackBtn', 'sharedBackBtn', 'profileShareBack',
+    'newsBack', 'relBack', 'fvBack', 'profileClose', 'hpClose', 'langClose', 'profileClansBack', 'newsClose', 'relationClose', 'treeHelpClose'
+  ];
+  backButtonIds.forEach(id => {
+    const button = document.getElementById(id);
+    if (!button) return;
+    button.addEventListener('click', event => {
+      if (history.state && Array.isArray(history.state.__abdNav) && history.length > 1) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        history.back();
+      }
+    }, true);
+  });
+
+
+  const hasCurrentDestination = (id) => {
+    const snap = history.state && history.state.__abdNav;
+    if (!Array.isArray(snap)) return false;
+    const entry = snap.find(item => item[0] === id);
+    return !!entry && !entry[1].includes('hidden');
+  };
+  const backIfTrackedDestination = (id) => {
+    if (hasCurrentDestination(id) && history.length > 1) { history.back(); return true; }
+    return false;
+  };
+  // Help and Language are intentional destinations from Home/Profile, not generic popups.
+  const helpNode = document.getElementById('helpModal');
+  const languageNode = document.getElementById('langModal');
+  if (helpNode) helpNode.addEventListener('click', e => {
+    if (e.target === helpNode && backIfTrackedDestination('helpModal')) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  if (languageNode) languageNode.addEventListener('click', e => {
+    if (e.target === languageNode && backIfTrackedDestination('langModal')) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  [
+    ['newsModal', 'newsModal'],
+    ['relationModal', 'relationModal'],
+    ['treeHelpModal', 'treeHelpModal']
+  ].forEach(([nodeId, destinationId]) => {
+    const node = document.getElementById(nodeId);
+    if (node) node.addEventListener('click', e => {
+      if (e.target === node && backIfTrackedDestination(destinationId)) {
+        e.preventDefault(); e.stopImmediatePropagation();
+      }
+    }, true);
+  });
+  const profileScrimNode = document.getElementById('profileScrim');
+  if (profileScrimNode) profileScrimNode.addEventListener('click', e => {
+    if (backIfTrackedDestination('profilePage')) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (helpNode && !helpNode.classList.contains('hidden') && backIfTrackedDestination('helpModal')) {
+      e.preventDefault(); e.stopImmediatePropagation();
+    } else if (languageNode && !languageNode.classList.contains('hidden') && backIfTrackedDestination('langModal')) {
+      e.preventDefault(); e.stopImmediatePropagation();
+    } else {
+      const trackedOverlay = ['newsModal', 'relationModal', 'treeHelpModal'].find(id => {
+        const node = document.getElementById(id);
+        return node && !node.classList.contains('hidden') && backIfTrackedDestination(id);
+      });
+      if (trackedOverlay) { e.preventDefault(); e.stopImmediatePropagation(); }
+    }
+  }, true);
+  window.__abdBackIfTrackedDestination = backIfTrackedDestination;
+
+  window.addEventListener('popstate', event => {
+    const snap = event.state && event.state.__abdNav;
+    if (!Array.isArray(snap)) return;
+    applying = true;
+    // Popups are deliberately not part of snapshots. Close any transient overlay
+    // before restoring the previous full page so it cannot reappear on Back.
+    const transientIds = [
+      'projectModal', 'personModal', 'personCard', 'aiOverviewModal',
+      'childOrderModal', 'confirmModal', 'familyViewModal', 'groupModal',
+      'newsModal', 'relPickModal', 'relationModal',
+      'renameModal', 'treeHelpModal'
+    ];
+    transientIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      ['open', 'show', 'active'].forEach(c => el.classList.remove(c));
+      if (el.classList.contains('modal') || /Modal$/.test(id) || id === 'personCard') el.classList.add('hidden');
+    });
+    const byId = new Map(snap);
+    nodes.forEach(el => {
+      const classes = byId.get(el.id) || [];
+      visibilityClasses.forEach(c => el.classList.toggle(c, classes.includes(c)));
+    });
+    const bodyState = byId.get('__body') || [];
+    document.body.classList.toggle('focus-mode', bodyState.includes('focus-mode'));
+    if (!bodyState.includes('focus-mode') && (document.fullscreenElement || document.webkitFullscreenElement)) {
+      try {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      } catch (_) {}
+    }
+    last = read();
+    // Allow the restored DOM to settle before recording future user navigation.
+    setTimeout(() => { applying = false; last = read(); }, 60);
+  });
+})();
+

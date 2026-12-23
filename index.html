@@ -3,37 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nQ5+xNAMAxmoSEH/nDt65fxDszEOam8hCAwqh4J2+U0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
 <title>ΔBD FAMILY WEB</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
-
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <link rel="stylesheet" href="style.css">
 </head>
+
 
 <body>
 
@@ -550,7 +528,7 @@
 
 
 <div class="side-scrim" id="profileScrim"></div>
-<aside class="side-page" id="profilePage" aria-label="Profile">
+<aside class="side-page" id="profilePage" aria-label="Profile" aria-hidden="true">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
     <h2 style="margin:0;font-family:Audiowide,Sora,sans-serif;font-weight:400;font-size:1.25rem;">Profile</h2>
   </div>
@@ -577,6 +555,20 @@
   </div>
   <p class="side-version" style="margin-top:auto;padding-top:8px;text-align:center;font-size:.8rem;font-weight:600;">v2.3 - updated on 22 DEC 2026</p>
 </aside>
+
+<!-- Profile Clans page: list the clans and their members without leaving the app -->
+<section class="screen page hidden" id="profileClansScreen" aria-labelledby="profileClansTitle">
+  <div class="page-head">
+    <div>
+      <p class="page-brand">ΔBD <span class="web">FAMILY WEB</span></p>
+      <h1 class="page-title" id="profileClansTitle">Clans</h1>
+    </div>
+    <div class="page-actions">
+      <button class="white-clay dark" type="button" id="profileClansBack">Back</button>
+    </div>
+  </div>
+  <div class="page-body" id="profileClansItems" aria-live="polite"></div>
+</section>
 
 <!-- Share page: a link for each saved project -->
 <section class="screen page hidden" id="profileSharePage" aria-labelledby="profileShareTitle">
@@ -934,28 +926,5 @@
   </div>
 </section>
 <script src="script.js"></script>
-<script>
-(function () {
-  var btn = document.getElementById("toolsToggleBtn");
-  var screen = document.getElementById("treeScreen");
-  if (!btn || !screen) return;
-  btn.addEventListener("click", function () {
-    var slide = screen.querySelector(".tools-slide");
-    var add = document.getElementById("addPersonBtn");
-    if (slide && add) {
-      slide.style.setProperty("--slide-w", (slide.offsetWidth + 6) + "px");
-      slide.style.setProperty("--slide-x", (-(add.offsetWidth + 6)) + "px");
-    }
-    var hidden = screen.classList.toggle("tools-hidden");
-    btn.setAttribute("aria-expanded", String(!hidden));
-    var label = hidden ? "Show tools" : "Hide tools";
-    btn.setAttribute("aria-label", label);
-    btn.setAttribute("title", label);
-    btn.classList.toggle("is-collapsed", hidden);
-  });
-})();
-</script>
-
-
 </body>
 </html>
